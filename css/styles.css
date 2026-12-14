@@ -3,9 +3,9 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0}
 .djj{--azul:#163E8C;--cobalto:#0A4DA8;--tinta:#0B1F4A;--porcelana:#FFFFFF;--crema:#EFE9DC;--cielo:#BFD3F5;--line:rgba(22,62,140,.3);--pad:clamp(16px,3.2vw,56px);--mono:'DM Mono',ui-monospace,monospace;--zh:'Noto Serif TC',serif;--acento:#0A4DA8;--display:'Archivo',system-ui,sans-serif;--dw:900;--dls:-.01em;--dst:62%;--dtt:uppercase;--text:var(--mono);background:var(--porcelana);color:var(--tinta);font-family:var(--text);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 .djj *{box-sizing:border-box;margin:0;padding:0}.djj img{display:block;max-width:100%}.djj a{color:inherit;text-decoration:none}.djj :where(button){font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit}
 .djj{text-transform:uppercase}.djj .zh{text-transform:none}.djj .D,.djj h1{text-transform:var(--dtt);font-stretch:var(--dst)}.djj p{letter-spacing:.03em}.mono{font-family:var(--mono);text-transform:uppercase;letter-spacing:.06em;font-size:12px}.zh{font-family:var(--zh)}.D{font-family:var(--display);font-weight:var(--dw);letter-spacing:var(--dls)}.wrap{padding-left:var(--pad);padding-right:var(--pad)}
-.ticker{background:var(--cielo);color:var(--azul)!important;overflow:hidden;white-space:nowrap;padding:8px 0}.ticker>div,.marq>div,.reel .track{display:inline-flex;width:max-content;animation:slide 40s linear infinite}.ticker span{margin:0 18px}@keyframes slide{to{transform:translateX(-50%)}}
-nav{position:sticky;top:0;z-index:20;background:var(--azul);color:#fff}nav .in{display:flex;align-items:center;gap:28px;padding-top:12px;padding-bottom:12px}nav .lg-logo{width:54px}nav .links{display:flex;gap:26px;margin-left:12px}nav .links a:hover{color:var(--cielo)}nav .sp{flex:1}
-.langs{display:flex;border:1px solid rgba(255,255,255,.35);border-radius:0;overflow:hidden}.langs button{padding:6px 10px}.langs .on{background:#fff;color:var(--azul)}
+.ticker{background:var(--azul);color:#fff!important;overflow:hidden;white-space:nowrap;padding:8px 0}.ticker>div,.marq>div,.reel .track{display:inline-flex;width:max-content;animation:slide 40s linear infinite}.ticker span{margin:0 18px}@keyframes slide{to{transform:translateX(-50%)}}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb, var(--porcelana) 92%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}nav .in{display:flex;align-items:center;gap:28px;padding-top:12px;padding-bottom:12px}nav .lg-logo{width:54px}nav .links{display:flex;gap:26px;margin-left:12px}nav .links a:hover{color:var(--acento)}nav .sp{flex:1}
+.langs{display:flex;border:1px solid var(--line);border-radius:0;overflow:hidden}.langs button{padding:6px 10px}.langs .on{background:var(--azul);color:var(--porcelana)}
 .btn{display:inline-flex;align-items:center;gap:10px;border-radius:0;padding:12px 20px;background:var(--azul);color:var(--porcelana)!important;transition:.2s;white-space:nowrap}.btn:hover{background:var(--acento)}.btn.ghost{background:transparent;color:var(--azul)!important;border:1px solid var(--azul)}.btn.ghost:hover{background:var(--azul);color:var(--porcelana)!important}
 .hero{position:relative;overflow:hidden;padding-top:36px}.kicker{display:flex;justify-content:space-between;margin-bottom:10px;color:var(--azul)}.hero h1{display:flex;align-items:center;justify-content:space-between;gap:.12em;font-size:clamp(64px,16.5vw,340px);line-height:.86;color:var(--azul);white-space:nowrap;position:relative;z-index:1}
 .stamp{display:inline-flex;flex-direction:column;align-items:center;gap:6px;font-size:clamp(14px,1.7vw,32px);line-height:1;padding:.5em .35em;background:var(--azul);color:var(--porcelana);border-radius:0;letter-spacing:0;transform:translateY(-.15em)}.stamp b{font-family:var(--zh);font-weight:900;writing-mode:vertical-rl;letter-spacing:.1em}.stamp small{font-family:var(--mono);font-size:.45em;letter-spacing:.08em}
@@ -39,6 +39,17 @@ footer{background:var(--azul);color:var(--porcelana);overflow:hidden}.marq{white
 .skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;z-index:99;background:#fff;padding:10px}
 .djj :focus-visible{outline:2px solid var(--acento);outline-offset:2px}
 [hidden]{display:none!important}
-nav .btn{background:var(--cielo);color:var(--azul)!important}nav .btn:hover{background:#fff}
 .carousel{touch-action:pan-y}
 @media (max-width:860px){.ticker{font-size:9.5px;padding:6px 0}.ticker span{margin:0 12px}}
+/* home: disco cielo detrás del plato y sello giratorio */
+.hstage{position:relative;z-index:2;margin-top:-6vw}.hstage .carousel{margin-top:0}
+.hstage:before{content:"";position:absolute;left:50%;top:50%;width:clamp(260px,31vw,600px);aspect-ratio:1;border-radius:50%;background:var(--cielo);transform:translate(-50%,-50%);z-index:0}
+.carousel{z-index:1}
+.djj .sticker{color:#fff}
+.sticker{position:absolute;right:calc(var(--pad) + 2vw);top:6%;width:clamp(96px,9vw,150px);aspect-ratio:1;z-index:12;display:grid;place-items:center;color:#fff;transition:transform .3s}
+.sticker svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 18s linear infinite;overflow:visible}
+.sticker text{font-family:var(--mono);font-size:15px;fill:#fff}
+.sticker .zh{position:relative;font-size:clamp(18px,1.7vw,28px);font-weight:900;letter-spacing:.05em}
+.sticker:hover{transform:scale(1.06) rotate(-6deg)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (max-width:860px){.sticker{width:84px;right:10px;top:auto;bottom:4%}}

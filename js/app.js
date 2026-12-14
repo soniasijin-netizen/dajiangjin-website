@@ -2,7 +2,7 @@
 'use strict';
 var D=window.DJJ;
 var T={
-es:{skip:'Saltar a la carta',nCarta:'Carta',nMenus:'Menús',nNos:'Nosotros',nVis:'Visítanos',orderLg:'Pedir a domicilio',orderSm:'Pedir',ourWeb:'Nuestra web',
+es:{sticker:'PIDE ONLINE · DESDE 1992 · ',skip:'Saltar a la carta',nCarta:'Carta',nMenus:'Menús',nNos:'Nosotros',nVis:'Visítanos',orderLg:'Pedir a domicilio',orderSm:'Pedir',ourWeb:'Nuestra web',
  kicker:'Cocina china en Sant Cugat desde 1992',seeMenu:'Ver la carta',prev:'Plato anterior',next:'Plato siguiente',
  bandH:'Cocina china de siempre, <em>servida con calma.</em>',f1:'Más de 30 años en la Rambla de Can Mora.',f2:'Una carta amplia: dim sum, wok, pato Pekín y sopas.',f3:'Comer aquí, recoger o pedir a domicilio.',
  all:'Todo',dishes:'platos',share:'Compartir',shareSub:'La forma más fácil de probar un poco de todo.',dia:'Menú del día',diaStamp:'Lunes a viernes<br>mediodía',holidays:'Excepto festivos',
@@ -13,7 +13,7 @@ es:{skip:'Saltar a la carta',nCarta:'Carta',nMenus:'Menús',nNos:'Nosotros',nVis
  reel:['幸運餅','Shao mai · 燒賣','Wan tun · 炸雲吞','Wok · 鑊氣','Kuo tie · 鍋貼','La sala · 餐廳'],
  rows:[['Primero','Ensalada china · Ensalada chef · Ensalada con rollo de primavera · Rollo de primavera · Sopa del día'],['Segundo','Cerdo agridulce · Cerdo con champiñones · Pollo al limón · Pollo con salsa de curry · Pollo con almendras · Muslo de pollo estilo chino · Ternera con setas variadas · Ternera con verduras · Verduras salteadas · Setas variadas salteadas · Pato asado (suplemento 2 €)'],['Acompañamiento','Arroz tres delicias · Tallarines salteados · Patatas fritas'],['Bebida','Cerveza · Agua mineral · Refresco · Copa de vino · Té chino'],['Postre','Flan · Helado · Polo almendrado · Plátano frito · Lichis · Café · Té o infusión']],
  title:'Da Jiang Jin · Restaurante chino en Sant Cugat del Vallès',desc:'Cocina china en Sant Cugat desde 1992: dim sum, wok, pato Pekín y sopas. Rambla de Can Mora 10. Comer aquí, recoger o pedir a domicilio.'},
-ca:{skip:'Salta a la carta',nCarta:'Carta',nMenus:'Menús',nNos:'Nosaltres',nVis:'Visita’ns',orderLg:'Demanar a domicili',orderSm:'Demanar',ourWeb:'La nostra web',
+ca:{sticker:'DEMANA EN LÍNIA · DES DE 1992 · ',skip:'Salta a la carta',nCarta:'Carta',nMenus:'Menús',nNos:'Nosaltres',nVis:'Visita’ns',orderLg:'Demanar a domicili',orderSm:'Demanar',ourWeb:'La nostra web',
  kicker:'Cuina xinesa a Sant Cugat des de 1992',seeMenu:'Veure la carta',prev:'Plat anterior',next:'Plat següent',
  bandH:'Cuina xinesa de sempre, <em>servida amb calma.</em>',f1:'Més de 30 anys a la Rambla de Can Mora.',f2:'Una carta àmplia: dim sum, wok, ànec de Pequín i sopes.',f3:'Menjar aquí, recollir o demanar a domicili.',
  all:'Tot',dishes:'plats',share:'Compartir',shareSub:'La manera més fàcil de tastar una mica de tot.',dia:'Menú del dia',diaStamp:'Dilluns a divendres<br>migdia',holidays:'Excepte festius',
@@ -24,7 +24,7 @@ ca:{skip:'Salta a la carta',nCarta:'Carta',nMenus:'Menús',nNos:'Nosaltres',nVis
  reel:['幸運餅','Shao mai · 燒賣','Wantun · 炸雲吞','Wok · 鑊氣','Kuo tie · 鍋貼','La sala · 餐廳'],
  rows:[['Primer','Amanida xinesa · Amanida xef · Amanida amb rotlle de primavera · Rotlle de primavera · Sopa del dia'],['Segon','Porc agredolç · Porc amb xampinyons · Pollastre a la llimona · Pollastre amb salsa de curri · Pollastre amb ametlles · Cuixa de pollastre a l’estil xinès · Vedella amb bolets variats · Vedella amb verdures · Verdures saltades · Bolets variats saltats · Ànec rostit (suplement 2 €)'],['Acompanyament','Arròs tres delícies · Tallarines saltades · Patates fregides'],['Beguda','Cervesa · Aigua mineral · Refresc · Copa de vi · Te xinès'],['Postres','Flam · Gelat · Polo d’ametlla · Plàtan fregit · Lichis · Cafè · Te o infusió']],
  title:'Da Jiang Jin · Restaurant xinès a Sant Cugat del Vallès',desc:'Cuina xinesa a Sant Cugat des de 1992: dim sum, wok, ànec de Pequín i sopes. Rambla de Can Mora 10. Menjar aquí, recollir o demanar a domicili.'},
-en:{skip:'Skip to menu',nCarta:'Menu',nMenus:'Set menus',nNos:'About',nVis:'Visit us',orderLg:'Order delivery',orderSm:'Order',ourWeb:'Our website',
+en:{sticker:'ORDER ONLINE · SINCE 1992 · ',skip:'Skip to menu',nCarta:'Menu',nMenus:'Set menus',nNos:'About',nVis:'Visit us',orderLg:'Order delivery',orderSm:'Order',ourWeb:'Our website',
  kicker:'Chinese cooking in Sant Cugat since 1992',seeMenu:'See the menu',prev:'Previous dish',next:'Next dish',
  bandH:'Classic Chinese cooking, <em>served unhurried.</em>',f1:'Over 30 years on Rambla de Can Mora.',f2:'A broad menu: dim sum, wok, Peking duck and soups.',f3:'Eat in, take away or order delivery.',
  all:'All',dishes:'dishes',share:'To share',shareSub:'The easiest way to try a bit of everything.',dia:'Lunch menu',diaStamp:'Monday to Friday<br>lunchtime',holidays:'Except public holidays',
@@ -62,6 +62,7 @@ function applyLang(){
   document.querySelectorAll('[data-i]').forEach(function(el){el.textContent=t[el.dataset.i];});
   document.querySelectorAll('[data-ih]').forEach(function(el){el.innerHTML=t[el.dataset.ih];});
   document.querySelectorAll('[data-ia]').forEach(function(el){var v=t[el.dataset.ia];if(el.tagName==='IMG')el.alt=v;else el.setAttribute('aria-label',v);});
+  $('stickerTxt').textContent=t.sticker+'外賣 · ';
   document.querySelectorAll('.langs button').forEach(function(b){var on=b.dataset.lang===st.lang;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
   var tk='';for(var k=0;k<8;k++)tk+='<span>'+esc(t.ticker)+'</span>';$('ticker').innerHTML=tk;
   var r='';for(var j=0;j<2;j++)REEL.forEach(function(f,i){r+='<figure><img src="img/ambiente/'+f+'.webp" alt="" loading="lazy"><figcaption class="mono">'+esc(t.reel[i])+'</figcaption></figure>';});$('reel').innerHTML=r;
@@ -142,10 +143,7 @@ document.addEventListener('click',function(e){
   var b=e.target.closest('[data-lang]');if(b){st.lang=b.dataset.lang;try{localStorage.setItem('djj-lang',st.lang);}catch(_){}applyLang();return;}
   var c=e.target.closest('[data-cat]');if(c){st.cat=c.dataset.cat;renderCarta();return;}
   var d=e.target.closest('.cell[data-n]');if(d){openDish(d.dataset.n);return;}
-  if(!e.target.closest('.order'))toggleOrder(false);
 });
-function toggleOrder(v){var m=$('omenu'),btn=$('orderBtn');if(v===undefined)v=m.hidden;m.hidden=!v;btn.setAttribute('aria-expanded',v);}
-$('orderBtn').addEventListener('click',function(){toggleOrder();});
 $('prev').addEventListener('click',function(){stopAuto();step(-1);});
 $('next').addEventListener('click',function(){stopAuto();step(1);});
 $('car').addEventListener('wheel',onWheel,{passive:false});
@@ -154,7 +152,7 @@ $('car').addEventListener('touchstart',function(e){var t=e.touches[0];tx=t.clien
 $('car').addEventListener('touchend',function(e){if(tx===null)return;var t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty;tx=null;
   if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){stopAuto();step(dx<0?1:-1);}},{passive:true});
 $('ovbg').addEventListener('click',closeDish);$('ovx').addEventListener('click',closeDish);
-document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(!$('ov').hidden)closeDish();toggleOrder(false);}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(!$('ov').hidden)closeDish();}});
 window.addEventListener('resize',function(){renderHero();fit();});
 
 st.lang=pickLang();buildPlates();applyLang();
