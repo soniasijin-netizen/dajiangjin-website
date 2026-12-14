@@ -43,7 +43,6 @@ footer{background:var(--azul);color:var(--porcelana);overflow:hidden}.marq{white
 @media (max-width:860px){.ticker{font-size:9.5px;padding:6px 0}.ticker span{margin:0 12px}}
 /* home: disco cielo detrás del plato y sello giratorio */
 .hstage{position:relative;z-index:2;margin-top:-6vw}.hstage .carousel{margin-top:0}
-.hstage:before{content:"";position:absolute;left:50%;top:50%;width:clamp(260px,31vw,600px);aspect-ratio:1;border-radius:50%;background:var(--cielo);transform:translate(-50%,-50%);z-index:0}
 .carousel{z-index:1}
 .djj .sticker{color:#fff}
 .sticker{position:absolute;right:calc(var(--pad) + 2vw);top:6%;width:clamp(96px,9vw,150px);aspect-ratio:1;z-index:12;display:grid;place-items:center;color:#fff;transition:transform .3s}
