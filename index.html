@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Da Jiang Jin · Restaurante chino en Sant Cugat del Vallès</title>
+<meta name="description" content="Cocina china en Sant Cugat desde 1992: dim sum, wok, pato Pekín y sopas. Rambla de Can Mora 10. Comer aquí, recoger o pedir a domicilio.">
+<meta name="theme-color" content="#163E8C">
+<link rel="icon" href="img/logo-azul.svg" type="image/svg+xml">
+<meta property="og:type" content="restaurant">
+<meta property="og:title" content="Da Jiang Jin · 大江進 · Sant Cugat">
+<meta property="og:description" content="Cocina china en Sant Cugat desde 1992. Dim sum, wok, pato Pekín y sopas.">
+<meta property="og:image" content="img/ambiente/sala.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=DM+Mono:wght@400;500&family=Noto+Serif+TC:wght@500;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Restaurant","name":"Da Jiang Jin","alternateName":"大江進","servesCuisine":"Chinese","telephone":"+34935890380","priceRange":"€€","address":{"@type":"PostalAddress","streetAddress":"Rambla de Can Mora, 10","postalCode":"08172","addressLocality":"Sant Cugat del Vallès","addressRegion":"Barcelona","addressCountry":"ES"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"12:30","closes":"16:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"19:45","closes":"23:00"}],"sameAs":["https://www.instagram.com/dajiangjin_stc/"],"hasMenu":"#carta","acceptsReservations":"True"}
+</script>
+</head>
+<body>
+<div class="djj">
+<a class="skip" href="#carta" data-i="skip">Saltar a la carta</a>
+
+<div class="ticker mono" aria-hidden="true"><div id="ticker"></div></div>
+
+<nav><div class="in wrap">
+<a href="#inicio" aria-label="Da Jiang Jin"><img class="lg-logo" src="img/logo-azul.svg" alt="Da Jiang Jin" width="54" height="52"></a>
+<div class="links mono"><a href="#carta" data-i="nCarta">Carta</a><a href="#menus" data-i="nMenus">Menús</a><a href="#historia" data-i="nNos">Nosotros</a><a href="#visitanos" data-i="nVis">Visítanos</a></div>
+<div class="sp"></div>
+<div class="langs mono" role="group" aria-label="Idioma"><button data-lang="es">ES</button><button data-lang="ca">CA</button><button data-lang="en">EN</button></div>
+<div class="order"><button class="btn mono" id="orderBtn" aria-expanded="false" aria-controls="omenu"><span class="lg" data-i="orderLg">Pedir a domicilio</span><span class="sm" data-i="orderSm">Pedir</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+<div class="omenu mono" id="omenu" hidden><a href="https://djj.cartadomicilio.es/" target="_blank" rel="noopener"><span data-i="ourWeb">Nuestra web</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a href="https://www.just-eat.es/restaurants-dajiangjin/menu" target="_blank" rel="noopener">Just Eat<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a href="https://www.ubereats.com/es/store/da-jiang-jin-sant-cugat/uKKyXa5pWjKXP9SVgL_rqg" target="_blank" rel="noopener">Uber Eats<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div></div>
+</div></nav>
+
+<main>
+<header class="hero" id="inicio">
+<div class="kicker mono wrap"><span data-i="kicker">Cocina china en Sant Cugat desde 1992</span><span>Sant Cugat del Vallès</span></div>
+<h1 class="D wrap" id="h1"><span id="h1name">Da Jiang Jin</span><span class="stamp" id="h1stamp"><b>大江進</b><small>1992</small></span></h1>
+<div class="carousel" id="car" aria-roledescription="carousel"></div>
+<div class="cui wrap">
+<div class="hcta"><a class="btn ghost mono" href="#carta" data-i="seeMenu">Ver la carta</a></div>
+<div class="now" aria-live="polite"><span class="zh" id="nowZh"></span><b class="D" id="nowName"></b><span class="mono" id="nowPrice"></span></div>
+<div class="arrows"><button id="prev" data-ia="prev" aria-label="Plato anterior"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="square" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button><button id="next" data-ia="next" aria-label="Plato siguiente"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="square" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button></div>
+</div>
+</header>
+
+<section class="band">
+<div class="btop wrap">
+<h2 class="D" data-ih="bandH">Cocina china de siempre, <em>servida con calma.</em></h2>
+<div class="facts">
+<div class="fact"><span class="n zh">開業</span><div><p data-i="f1">Más de 30 años en la Rambla de Can Mora.</p></div></div>
+<div class="fact"><span class="n zh">菜單</span><div><p data-i="f2">Una carta amplia: dim sum, wok, pato Pekín y sopas.</p></div></div>
+<div class="fact"><span class="n zh">方式</span><div><p data-i="f3">Comer aquí, recoger o pedir a domicilio.</p></div></div>
+</div>
+</div>
+<div class="reel" aria-hidden="true"><div class="track" id="reel"></div></div>
+</section>
+
+<section class="carta wrap" id="carta">
+<div class="sh"><h2 class="D"><span data-i="nCarta">Carta</span><span class="zh">菜單</span></h2></div>
+<div class="cats mono"><div class="chips" id="chips"></div></div>
+<div id="blocks"></div>
+</section>
+
+<section class="menus wrap" id="menus">
+<div class="sh"><h2 class="D" data-i="share">Compartir</h2><p data-i="shareSub">La forma más fácil de probar un poco de todo.</p></div>
+<div class="pwall" id="pwall">
+<article class="poster dia"><div class="dhead"><div><div class="big D" data-i="dia">Menú del día</div><div class="zh">午餐</div></div><div class="stamp2 mono" data-ih="diaStamp">Lunes a viernes<br>mediodía</div></div>
+<dl class="drows" id="drows"></dl>
+<div class="dfoot"><div class="pr D">14,50 €</div><span class="mono" data-i="holidays">Excepto festivos</span></div></article>
+</div>
+</section>
+
+<section class="story wrap" id="historia">
+<div class="img"><img src="img/ambiente/sala.webp" data-ia="salaAlt" alt="Sala del restaurante" loading="lazy"></div>
+<div>
+<div class="kicker mono" style="flex-direction:row;justify-content:flex-start;align-items:baseline;gap:12px;margin-bottom:18px"><span data-i="storyK">Nuestra historia</span> <span class="zh" style="letter-spacing:.2em">故事</span></div>
+<h2 class="D" data-i="storyH">Más de 30 años en la Rambla de Can Mora</h2>
+<p data-i="storyP">Abrimos en 1992. Desde entonces cocinamos los mismos platos que nos pedían las familias de Sant Cugat: arroz tres delicias, pato a la naranja, dim sum al vapor.</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px">
+<a class="btn mono" href="tel:+34935890380"><span data-i="call">Llamar</span> · 935 89 03 80</a>
+<a class="btn ghost mono" href="https://djj.cartadomicilio.es/" target="_blank" rel="noopener"><span data-i="orderWeb">Pedir en nuestra web</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+<a class="btn ghost mono" href="https://www.just-eat.es/restaurants-dajiangjin/menu" target="_blank" rel="noopener">Just Eat<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+<a class="btn ghost mono" href="https://www.ubereats.com/es/store/da-jiang-jin-sant-cugat/uKKyXa5pWjKXP9SVgL_rqg" target="_blank" rel="noopener">Uber Eats<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+</div>
+</div>
+</section>
+</main>
+
+<footer id="visitanos">
+<div class="fgrid wrap">
+<div><img src="img/logo-blanco.svg" alt="Da Jiang Jin" class="flogo" style="width:150px" loading="lazy"></div>
+<div><h4 class="mono" data-i="hours">Horario</h4><p data-ih="hoursT">Miércoles a lunes<br>12:30–16:00 · 19:45–23:00<br><span style="color:#BFD3F5">Martes cerrado</span></p></div>
+<div><h4 class="mono" data-i="addr">Dirección</h4><p><a class="u" href="https://www.google.com/maps/search/?api=1&amp;query=Da+Jiang+Jin+Rambla+de+Can+Mora+10+Sant+Cugat" target="_blank" rel="noopener">Rambla de Can Mora, 10</a><br>08172 Sant Cugat del Vallès</p></div>
+<div><h4 class="mono" data-i="phone">Teléfono</h4><p><a class="u" href="tel:+34935890380">935 89 03 80</a><br><a class="u" href="https://www.instagram.com/dajiangjin_stc/" target="_blank" rel="noopener">@dajiangjin_stc</a><br><a class="u" href="https://djj.cartadomicilio.es/" target="_blank" rel="noopener" data-i="orderLg">Pedir a domicilio</a></p></div>
+</div>
+<div class="fbot mono wrap"><span data-i="copy">© Da Jiang Jin · Restaurante chino en Sant Cugat del Vallès</span><span>大江進 · 1992</span></div>
+</footer>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" hidden>
+<button class="ovbg" id="ovbg" data-ia="close" aria-label="Cerrar"></button>
+<div class="dlg">
+<button class="x" id="ovx" data-ia="close" aria-label="Cerrar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+<div class="photo"><img id="ovImg" src="" alt=""></div>
+<div class="txt"><span class="mono" id="ovN"></span><h3 class="D" id="ovName"></h3><div class="zh" id="ovZh" style="font-size:24px;color:var(--acento);letter-spacing:.2em"></div><div class="pr D" id="ovPrice"></div><a class="btn mono" href="https://djj.cartadomicilio.es/" target="_blank" rel="noopener"><span data-i="orderDish">Pedir este plato</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+</div>
+</div>
+</div>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
