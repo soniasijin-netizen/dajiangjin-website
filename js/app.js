@@ -64,8 +64,8 @@ function applyLang(){
   document.querySelectorAll('[data-ia]').forEach(function(el){var v=t[el.dataset.ia];if(el.tagName==='IMG')el.alt=v;else el.setAttribute('aria-label',v);});
   $('stickerTxt').textContent=t.sticker+'外賣 · ';
   document.querySelectorAll('.langs button').forEach(function(b){var on=b.dataset.lang===st.lang;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
-  var tk='';for(var k=0;k<8;k++)tk+='<span>'+esc(t.ticker)+'</span>';$('ticker').innerHTML=tk;
-  var r='';for(var j=0;j<2;j++)REEL.forEach(function(f,i){r+='<figure><img src="img/ambiente/'+f+'.webp" alt="" loading="lazy"><figcaption class="mono">'+esc(t.reel[i])+'</figcaption></figure>';});$('reel').innerHTML=r;
+  var tkEl=$('ticker');tkEl.innerHTML='<span>'+esc(t.ticker)+'</span>';var one=tkEl.firstChild.getBoundingClientRect().width+24||600;var half=Math.max(1,Math.ceil(window.innerWidth/one)+1);var tk='';for(var k=0;k<half*2;k++)tk+='<span>'+esc(t.ticker)+'</span>';tkEl.innerHTML=tk;tkEl.style.animationDuration=(half*one/60)+'s';
+  var r='';for(var j=0;j<2;j++)REEL.forEach(function(f,i){r+='<figure><img src="img/ambiente/'+f+'.webp" alt="" decoding="async" width="380" height="475"><figcaption class="mono">'+esc(t.reel[i])+'</figcaption></figure>';});$('reel').innerHTML=r;
   $('drows').innerHTML=t.rows.map(function(x){return '<div><dt>'+esc(x[0])+'</dt><dd>'+esc(x[1]).replace(/ · /g,' · ')+'</dd></div>';}).join('');
   renderCarta();renderPosters();renderHero();setTimeout(fit,60);
 }
