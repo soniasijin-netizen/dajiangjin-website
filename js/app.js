@@ -7,7 +7,7 @@ es:{skip:'Saltar a la carta',nCarta:'Carta',nMenus:'Menús',nNos:'Nosotros',nVis
  bandH:'Cocina china de siempre, <em>servida con calma.</em>',f1:'Más de 30 años en la Rambla de Can Mora.',f2:'Una carta amplia: dim sum, wok, pato Pekín y sopas.',f3:'Comer aquí, recoger o pedir a domicilio.',
  all:'Todo',dishes:'platos',share:'Compartir',shareSub:'La forma más fácil de probar un poco de todo.',dia:'Menú del día',diaStamp:'Lunes a viernes<br>mediodía',holidays:'Excepto festivos',
  storyK:'Nuestra historia',storyH:'Más de 30 años en la Rambla de Can Mora',storyP:'Abrimos en 1992. Desde entonces cocinamos los mismos platos que nos pedían las familias de Sant Cugat: arroz tres delicias, pato a la naranja, dim sum al vapor.',
- call:'Llamar',orderWeb:'Pedir en nuestra web',salaAlt:'Sala del restaurante',hours:'Horario',hoursT:'Miércoles a lunes<br>12:30–16:00 · 19:45–23:00<br><span style="color:#BFD3F5">Martes cerrado</span>',addr:'Dirección',phone:'Teléfono',
+ call:'Llamar',orderWeb:'Pedir en nuestra web',salaAlt:'Sala del restaurante',hours:'Horario',hoursT:'Lunes a viernes<br>12:00–16:00 · 19:15–23:00<br>Fines de semana y festivos<br>11:30–16:30 · 19:15–00:15<br><span style="color:#BFD3F5">Martes cerrado, excepto festivos</span>',addr:'Dirección',phone:'Teléfono',
  copy:'© Da Jiang Jin · Restaurante chino en Sant Cugat del Vallès',close:'Cerrar',orderDish:'Pedir este plato',no:'Nº',
  ticker:'大江進 // DESDE 1992 // RAMBLA DE CAN MORA 10 // DIM SUM // PATO PEKÍN // WOK // 935 89 03 80 //',
  reel:['幸運餅','Shao mai · 燒賣','Wan tun · 炸雲吞','Wok · 鑊氣','Kuo tie · 鍋貼','La sala · 餐廳'],
@@ -18,7 +18,7 @@ ca:{skip:'Salta a la carta',nCarta:'Carta',nMenus:'Menús',nNos:'Nosaltres',nVis
  bandH:'Cuina xinesa de sempre, <em>servida amb calma.</em>',f1:'Més de 30 anys a la Rambla de Can Mora.',f2:'Una carta àmplia: dim sum, wok, ànec de Pequín i sopes.',f3:'Menjar aquí, recollir o demanar a domicili.',
  all:'Tot',dishes:'plats',share:'Compartir',shareSub:'La manera més fàcil de tastar una mica de tot.',dia:'Menú del dia',diaStamp:'Dilluns a divendres<br>migdia',holidays:'Excepte festius',
  storyK:'La nostra història',storyH:'Més de 30 anys a la Rambla de Can Mora',storyP:'Vam obrir el 1992. Des d’aleshores cuinem els mateixos plats que ens demanaven les famílies de Sant Cugat: arròs tres delícies, ànec a la taronja, dim sum al vapor.',
- call:'Trucar',orderWeb:'Demanar a la nostra web',salaAlt:'Sala del restaurant',hours:'Horari',hoursT:'Dimecres a dilluns<br>12:30–16:00 · 19:45–23:00<br><span style="color:#BFD3F5">Dimarts tancat</span>',addr:'Adreça',phone:'Telèfon',
+ call:'Trucar',orderWeb:'Demanar a la nostra web',salaAlt:'Sala del restaurant',hours:'Horari',hoursT:'Dilluns a divendres<br>12:00–16:00 · 19:15–23:00<br>Caps de setmana i festius<br>11:30–16:30 · 19:15–00:15<br><span style="color:#BFD3F5">Dimarts tancat, excepte festius</span>',addr:'Adreça',phone:'Telèfon',
  copy:'© Da Jiang Jin · Restaurant xinès a Sant Cugat del Vallès',close:'Tancar',orderDish:'Demanar aquest plat',no:'Núm.',
  ticker:'大江進 // DES DE 1992 // RAMBLA DE CAN MORA 10 // DIM SUM // ÀNEC DE PEQUÍN // WOK // 935 89 03 80 //',
  reel:['幸運餅','Shao mai · 燒賣','Wantun · 炸雲吞','Wok · 鑊氣','Kuo tie · 鍋貼','La sala · 餐廳'],
@@ -29,7 +29,7 @@ en:{skip:'Skip to menu',nCarta:'Menu',nMenus:'Set menus',nNos:'About',nVis:'Visi
  bandH:'Classic Chinese cooking, <em>served unhurried.</em>',f1:'Over 30 years on Rambla de Can Mora.',f2:'A broad menu: dim sum, wok, Peking duck and soups.',f3:'Eat in, take away or order delivery.',
  all:'All',dishes:'dishes',share:'To share',shareSub:'The easiest way to try a bit of everything.',dia:'Lunch menu',diaStamp:'Monday to Friday<br>lunchtime',holidays:'Except public holidays',
  storyK:'Our story',storyH:'Over 30 years on Rambla de Can Mora',storyP:'We opened in 1992. Since then we have cooked the same dishes Sant Cugat families keep asking for: special fried rice, orange duck, steamed dim sum.',
- call:'Call',orderWeb:'Order on our website',salaAlt:'Restaurant dining room',hours:'Opening hours',hoursT:'Wednesday to Monday<br>12:30–16:00 · 19:45–23:00<br><span style="color:#BFD3F5">Closed on Tuesdays</span>',addr:'Address',phone:'Phone',
+ call:'Call',orderWeb:'Order on our website',salaAlt:'Restaurant dining room',hours:'Opening hours',hoursT:'Monday to Friday<br>12:00–16:00 · 19:15–23:00<br>Weekends and public holidays<br>11:30–16:30 · 19:15–00:15<br><span style="color:#BFD3F5">Closed on Tuesdays, except public holidays</span>',addr:'Address',phone:'Phone',
  copy:'© Da Jiang Jin · Chinese restaurant in Sant Cugat del Vallès',close:'Close',orderDish:'Order this dish',no:'No.',
  ticker:'大江進 // SINCE 1992 // RAMBLA DE CAN MORA 10 // DIM SUM // PEKING DUCK // WOK // 935 89 03 80 //',
  reel:['幸運餅','Shao mai · 燒賣','Wonton · 炸雲吞','Wok · 鑊氣','Kuo tie · 鍋貼','Dining room · 餐廳'],
@@ -122,7 +122,7 @@ function renderPosters(){
     var a=document.createElement('article');a.className='poster';
     var deco=ALL[DECO[m.id]];
     a.innerHTML='<div class="big D">'+esc(nm(m))+'</div><div class="zh">'+esc(m.zh)+'</div><ul>'+
-      m.items.map(function(x){var it=ALL[x[1]];return '<li>'+x[0]+'× '+esc(it?nm(it):x[1])+'</li>';}).join('')+'</ul>'+
+      m.items.map(function(x){var it=ALL[x[1]];return '<li>'+(st.lang==='en'?x[0]:String(x[0]).replace('.',','))+'× '+esc(it?nm(it):x[1])+'</li>';}).join('')+'</ul>'+
       (deco?'<img class="deco" src="'+img(deco)+'" alt="" loading="lazy">':'')+'<div class="pr D">'+(st.lang==='en'?'€'+Math.round(m.p):Math.round(m.p)+' €')+'</div>';
     wall.appendChild(a);
   });
