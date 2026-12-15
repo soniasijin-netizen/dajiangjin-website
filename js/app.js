@@ -55,7 +55,7 @@ var drinkCat=0;
 function renderDrinks(){var G=window.DJJ_DRINKS||[],u={es:'bebidas',ca:'begudes',en:'drinks'}[st.lang];
   $('dchips').innerHTML=G.map(function(g,k){var on=k===drinkCat;return '<button class="chip'+(on?' on':'')+'" aria-pressed="'+on+'" data-dcat="'+k+'"><span class="zh">'+esc(g.zh[0])+'</span>'+esc(nm(g))+'</button>';}).join('');
   var g=G[drinkCat];if(!g)return;
-  $('dgrid').innerHTML='<div class="cb"><div class="ct"><h3 class="D">'+esc(nm(g))+'</h3><span class="zh">'+esc(g.zh)+'</span><span class="count mono">'+g.items.length+' '+u+'</span></div><div class="grid dk">'+
+  $('dgrid').innerHTML='<div class="cb"><div class="ct"><h3 class="D">'+esc(nm(g))+'</h3><span class="zh">'+esc(g.zh)+'</span></div><div class="grid dk">'+
     g.items.map(function(x){var n=(st.lang==='ca'?x[1]:st.lang==='en'?x[2]:'')||x[0];return '<div class="cell"><h4>'+esc(n)+'</h4><div class="price D">'+eurD(x[3])+'</div></div>';}).join('')+'</div></div>';}
 function renderAlLegend(){var t=T[st.lang];
   $('alleg').innerHTML='<div class="alh"><h3 class="D">'+esc(t.alT)+'</h3><span class="mono">'+esc(t.alSub)+'</span></div><div class="all">'+t.alN.map(function(n,k){return '<span class="ab"><b>'+(k+1)+'</b><i class="mono">'+esc(n)+'</i></span>';}).join('')+'</div><p class="alnote">'+esc(t.alNote)+'</p>';}
@@ -126,7 +126,7 @@ function renderCarta(){
   var cats=[{id:'all',zh:'全',es:t.all,ca:t.all,en:t.all}].concat(D.cats);
   $('chips').innerHTML=cats.map(function(c){var on=st.cat===c.id;return '<button class="chip'+(on?' on':'')+'" aria-pressed="'+on+'" data-cat="'+c.id+'"><span class="zh">'+esc(c.zh[0])+'</span>'+esc(nm(c))+'</button>';}).join('');
   $('blocks').innerHTML=D.cats.filter(function(c){return st.cat==='all'||c.id===st.cat;}).map(function(c){
-    return '<div class="cb"><div class="ct"><h3 class="D">'+esc(nm(c))+'</h3><span class="zh">'+esc(c.zh)+'</span><span class="count mono">'+c.items.length+' '+t.dishes+'</span></div><div class="grid">'+
+    return '<div class="cb"><div class="ct"><h3 class="D">'+esc(nm(c))+'</h3><span class="zh">'+esc(c.zh)+'</span></div><div class="grid">'+
     c.items.map(function(i){return '<button class="cell" data-n="'+esc(i.n)+'" aria-label="'+esc(nm(i))+', '+eur(i.p,st.lang)+'"><span class="num mono">'+esc(i.n)+'</span><div class="ph"><img src="'+img(i)+'" alt="" loading="lazy" width="320" height="320"></div><h4>'+esc(nm(i))+'</h4><div class="zhn">'+esc(i.zh)+'</div><div class="price D">'+eur(i.p,st.lang)+'</div></button>';}).join('')+
     '</div></div>';}).join('');
 }

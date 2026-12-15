@@ -62,6 +62,6 @@ footer{background:var(--azul);color:var(--porcelana);overflow:hidden}.marq{white
 .al.ask{display:inline-block;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--acento);border:1px solid var(--line);padding:5px 8px}
 .ovAl .alnote{margin-top:10px;font-size:11px;line-height:1.45;opacity:.75}
 /* bebidas: mismo estilo que la carta */
-.bebidas{padding-top:clamp(40px,5vw,80px)}
+#carta{padding-bottom:clamp(50px,7vw,100px)}.bebidas{padding-top:0;padding-bottom:clamp(50px,7vw,100px)}.bebidas .sh h2{font-size:clamp(54px,6.2vw,96px)}
 .grid.dk .cell{justify-content:space-between;gap:14px;min-height:118px;padding:20px 14px 18px!important;cursor:default}
 .grid.dk .cell h4{min-height:0}
