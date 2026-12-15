@@ -2,7 +2,7 @@
 'use strict';
 var D=window.DJJ;
 var T={
-es:{sticker:'PIDE ONLINE · DESDE 1992 · ',skip:'Saltar a la carta',nCarta:'Carta',nMenus:'Menús',nNos:'Nosotros',nVis:'Visítanos',orderLg:'Pedir a domicilio',orderSm:'Pedir',ourWeb:'Nuestra web',
+es:{alHint:'Los números en círculo son alérgenos. <a href="#alleg">Ver leyenda</a>',nBeb:'Bebidas',drinks:'Bebidas',alT:'Alérgenos',alAsk:'Consultar al personal',alNote:'Si un plato no indica alérgenos, o si tienes alguna alergia o intolerancia, pregunta a nuestro personal antes de pedir.',alSub:'Según el Reglamento (UE) 1169/2011',alN:['Gluten','Crustáceos','Huevo','Pescado','Cacahuete','Soja','Lácteos','Frutos de cáscara','Apio','Mostaza','Sésamo','Sulfitos','Altramuces','Moluscos'],sticker:'PIDE ONLINE · DESDE 1992 · ',skip:'Saltar a la carta',nCarta:'Carta',nMenus:'Menús',nNos:'Nosotros',nVis:'Visítanos',orderLg:'Pedir a domicilio',orderSm:'Pedir',ourWeb:'Nuestra web',
  kicker:'Cocina china en Sant Cugat desde 1992',seeMenu:'Ver la carta',prev:'Plato anterior',next:'Plato siguiente',
  bandH:'Cocina china de siempre, <em>servida con calma.</em>',f1:'Más de 30 años en la Rambla de Can Mora.',f2:'Una carta amplia: dim sum, wok, pato Pekín y sopas.',f3:'Comer aquí, recoger o pedir a domicilio.',
  all:'Todo',dishes:'platos',share:'Compartir',shareSub:'La forma más fácil de probar un poco de todo.',dia:'Menú del día',diaStamp:'Lunes a viernes<br>mediodía',holidays:'Excepto festivos',
@@ -13,7 +13,7 @@ es:{sticker:'PIDE ONLINE · DESDE 1992 · ',skip:'Saltar a la carta',nCarta:'Car
  reel:['幸運餅','Shao mai · 燒賣','Wan tun · 炸雲吞','Wok · 鑊氣','Kuo tie · 鍋貼','La sala · 餐廳'],
  rows:[['Primero','Ensalada china · Ensalada chef · Ensalada con rollo de primavera · Rollo de primavera · Sopa del día'],['Segundo','Cerdo agridulce · Cerdo con champiñones · Pollo al limón · Pollo con salsa de curry · Pollo con almendras · Muslo de pollo estilo chino · Ternera con setas variadas · Ternera con verduras · Verduras salteadas · Setas variadas salteadas · Pato asado (suplemento 2 €)'],['Acompañamiento','Arroz tres delicias · Tallarines salteados · Patatas fritas'],['Bebida','Cerveza · Agua mineral · Refresco · Copa de vino · Té chino'],['Postre','Flan · Helado · Polo almendrado · Plátano frito · Lichis · Café · Té o infusión']],
  title:'Da Jiang Jin | Restaurante chino en Sant Cugat · Web oficial',desc:'Web oficial de Da Jiang Jin (大江進), restaurante chino en Sant Cugat del Vallès desde 1992. Carta con fotos, menús, dim sum y pato Pekín. Reservas: 935 89 03 80.'},
-ca:{sticker:'DEMANA EN LÍNIA · DES DE 1992 · ',skip:'Salta a la carta',nCarta:'Carta',nMenus:'Menús',nNos:'Nosaltres',nVis:'Visita’ns',orderLg:'Demanar a domicili',orderSm:'Demanar',ourWeb:'La nostra web',
+ca:{alHint:'Els números en cercle són al·lèrgens. <a href="#alleg">Veure la llegenda</a>',nBeb:'Begudes',drinks:'Begudes',alT:'Al·lèrgens',alAsk:'Consulteu el personal',alNote:'Si un plat no indica al·lèrgens, o si tens alguna al·lèrgia o intolerància, pregunta al nostre personal abans de demanar.',alSub:'Segons el Reglament (UE) 1169/2011',alN:['Gluten','Crustacis','Ou','Peix','Cacauet','Soja','Lactis','Fruits de closca','Api','Mostassa','Sèsam','Sulfits','Tramussos','Mol·luscs'],sticker:'DEMANA EN LÍNIA · DES DE 1992 · ',skip:'Salta a la carta',nCarta:'Carta',nMenus:'Menús',nNos:'Nosaltres',nVis:'Visita’ns',orderLg:'Demanar a domicili',orderSm:'Demanar',ourWeb:'La nostra web',
  kicker:'Cuina xinesa a Sant Cugat des de 1992',seeMenu:'Veure la carta',prev:'Plat anterior',next:'Plat següent',
  bandH:'Cuina xinesa de sempre, <em>servida amb calma.</em>',f1:'Més de 30 anys a la Rambla de Can Mora.',f2:'Una carta àmplia: dim sum, wok, ànec de Pequín i sopes.',f3:'Menjar aquí, recollir o demanar a domicili.',
  all:'Tot',dishes:'plats',share:'Compartir',shareSub:'La manera més fàcil de tastar una mica de tot.',dia:'Menú del dia',diaStamp:'Dilluns a divendres<br>migdia',holidays:'Excepte festius',
@@ -24,7 +24,7 @@ ca:{sticker:'DEMANA EN LÍNIA · DES DE 1992 · ',skip:'Salta a la carta',nCarta
  reel:['幸運餅','Shao mai · 燒賣','Wantun · 炸雲吞','Wok · 鑊氣','Kuo tie · 鍋貼','La sala · 餐廳'],
  rows:[['Primer','Amanida xinesa · Amanida xef · Amanida amb rotlle de primavera · Rotlle de primavera · Sopa del dia'],['Segon','Porc agredolç · Porc amb xampinyons · Pollastre a la llimona · Pollastre amb salsa de curri · Pollastre amb ametlles · Cuixa de pollastre a l’estil xinès · Vedella amb bolets variats · Vedella amb verdures · Verdures saltades · Bolets variats saltats · Ànec rostit (suplement 2 €)'],['Acompanyament','Arròs tres delícies · Tallarines saltades · Patates fregides'],['Beguda','Cervesa · Aigua mineral · Refresc · Copa de vi · Te xinès'],['Postres','Flam · Gelat · Polo d’ametlla · Plàtan fregit · Lichis · Cafè · Te o infusió']],
  title:'Da Jiang Jin | Restaurant xinès a Sant Cugat · Web oficial',desc:'Web oficial de Da Jiang Jin (大江進), restaurant xinès a Sant Cugat del Vallès des de 1992. Carta amb fotos, menús, dim sum i ànec de Pequín. Reserves: 935 89 03 80.'},
-en:{sticker:'ORDER ONLINE · SINCE 1992 · ',skip:'Skip to menu',nCarta:'Menu',nMenus:'Set menus',nNos:'About',nVis:'Visit us',orderLg:'Order delivery',orderSm:'Order',ourWeb:'Our website',
+en:{alHint:'Circled numbers are allergens. <a href="#alleg">See the key</a>',nBeb:'Drinks',drinks:'Drinks',alT:'Allergens',alAsk:'Ask our staff',alNote:'If a dish shows no allergens, or if you have any allergy or intolerance, please ask our staff before ordering.',alSub:'As per Regulation (EU) 1169/2011',alN:['Gluten','Crustaceans','Eggs','Fish','Peanuts','Soy','Milk','Tree nuts','Celery','Mustard','Sesame','Sulphites','Lupin','Molluscs'],sticker:'ORDER ONLINE · SINCE 1992 · ',skip:'Skip to menu',nCarta:'Menu',nMenus:'Set menus',nNos:'About',nVis:'Visit us',orderLg:'Order delivery',orderSm:'Order',ourWeb:'Our website',
  kicker:'Chinese cooking in Sant Cugat since 1992',seeMenu:'See the menu',prev:'Previous dish',next:'Next dish',
  bandH:'Classic Chinese cooking, <em>served unhurried.</em>',f1:'Over 30 years on Rambla de Can Mora.',f2:'A broad menu: dim sum, wok, Peking duck and soups.',f3:'Eat in, take away or order delivery.',
  all:'All',dishes:'dishes',share:'To share',shareSub:'The easiest way to try a bit of everything.',dia:'Lunch menu',diaStamp:'Monday to Friday<br>lunchtime',holidays:'Except public holidays',
@@ -46,6 +46,16 @@ var img=function(i){return 'img/platos/'+String(i.img).toLowerCase()+'.webp';};
 var eur=function(p,lang){var s=p.toFixed(2);return (lang==='en'?'€'+s:s.replace('.',',')+' €');};
 var st={lang:'es',idx:0,cat:'all'};
 function nm(o){return o[st.lang]||o.es;}
+function alOf(i){return (i.al&&i.al.length&&!i.alRev)?i.al:null;}
+function alBadges(i,full){var t=T[st.lang],a=alOf(i);
+  if(!a)return '<div class="al ask mono">'+esc(t.alAsk)+'</div>';
+  return '<div class="al'+(full?' full':'')+'" aria-label="'+esc(t.alT)+': '+esc(a.map(function(x){return t.alN[x-1];}).join(', '))+'">'+a.map(function(x){return '<span class="ab" title="'+esc(t.alN[x-1])+'"><b>'+x+'</b>'+(full?'<i class="mono">'+esc(t.alN[x-1])+'</i>':'')+'</span>';}).join('')+'</div>';}
+function eurD(p){return st.lang==='en'?'€'+p.toFixed(2):p.toFixed(2).replace('.',',')+' €';}
+function renderDrinks(){var G=window.DJJ_DRINKS||[];
+  $('dgrid').innerHTML=G.map(function(g){return '<div class="dg"><div class="ct"><h3 class="D">'+esc(nm(g))+'</h3><span class="zh">'+esc(g.zh)+'</span></div><ul>'+
+    g.items.map(function(x){var n=(st.lang==='ca'?x[1]:st.lang==='en'?x[2]:'')||x[0];return '<li><span>'+esc(n)+'</span><i></i><b class="mono">'+eurD(x[3])+'</b></li>';}).join('')+'</ul></div>';}).join('');}
+function renderAlLegend(){var t=T[st.lang];
+  $('alleg').innerHTML='<div class="alh"><h3 class="D">'+esc(t.alT)+'</h3><span class="mono">'+esc(t.alSub)+'</span></div><div class="all">'+t.alN.map(function(n,k){return '<span class="ab"><b>'+(k+1)+'</b><i class="mono">'+esc(n)+'</i></span>';}).join('')+'</div><p class="alnote">'+esc(t.alNote)+'</p>';}
 
 function pickLang(){
   var q=new URLSearchParams(location.search).get('lang');
@@ -67,7 +77,7 @@ function applyLang(){
   var tkEl=$('ticker');tkEl.innerHTML='<span>'+esc(t.ticker)+'</span>';var one=tkEl.firstChild.getBoundingClientRect().width+24||600;var half=Math.max(1,Math.ceil(window.innerWidth/one)+1);var tk='';for(var k=0;k<half*2;k++)tk+='<span>'+esc(t.ticker)+'</span>';tkEl.innerHTML=tk;tkEl.style.animationDuration=(half*one/60)+'s';
   var r='';for(var j=0;j<2;j++)REEL.forEach(function(f,i){r+='<figure><img src="img/ambiente/'+f+'.webp" alt="" decoding="async" width="380" height="475"><figcaption class="mono">'+esc(t.reel[i])+'</figcaption></figure>';});$('reel').innerHTML=r;
   $('drows').innerHTML=t.rows.map(function(x){return '<div><dt>'+esc(x[0])+'</dt><dd>'+esc(x[1]).replace(/ · /g,' · ')+'</dd></div>';}).join('');
-  renderCarta();renderPosters();renderHero();setTimeout(fit,60);
+  renderCarta();renderAlLegend();renderDrinks();renderPosters();renderHero();setTimeout(fit,60);
 }
 
 /* ---------- hero carousel ---------- */
@@ -114,7 +124,7 @@ function renderCarta(){
   $('chips').innerHTML=cats.map(function(c){var on=st.cat===c.id;return '<button class="chip'+(on?' on':'')+'" aria-pressed="'+on+'" data-cat="'+c.id+'"><span class="zh">'+esc(c.zh[0])+'</span>'+esc(nm(c))+'</button>';}).join('');
   $('blocks').innerHTML=D.cats.filter(function(c){return st.cat==='all'||c.id===st.cat;}).map(function(c){
     return '<div class="cb"><div class="ct"><h3 class="D">'+esc(nm(c))+'</h3><span class="zh">'+esc(c.zh)+'</span><span class="count mono">'+c.items.length+' '+t.dishes+'</span></div><div class="grid">'+
-    c.items.map(function(i){return '<button class="cell" data-n="'+esc(i.n)+'" aria-label="'+esc(nm(i))+', '+eur(i.p,st.lang)+'"><span class="num mono">'+esc(i.n)+'</span><div class="ph"><img src="'+img(i)+'" alt="" loading="lazy" width="320" height="320"></div><h4>'+esc(nm(i))+'</h4><div class="zhn">'+esc(i.zh)+'</div><div class="price D">'+eur(i.p,st.lang)+'</div></button>';}).join('')+
+    c.items.map(function(i){return '<button class="cell" data-n="'+esc(i.n)+'" aria-label="'+esc(nm(i))+', '+eur(i.p,st.lang)+'"><span class="num mono">'+esc(i.n)+'</span><div class="ph"><img src="'+img(i)+'" alt="" loading="lazy" width="320" height="320"></div><h4>'+esc(nm(i))+'</h4><div class="zhn">'+esc(i.zh)+'</div><div class="price D">'+eur(i.p,st.lang)+'</div>'+alBadges(i,false)+'</button>';}).join('')+
     '</div></div>';}).join('');
 }
 function renderPosters(){
@@ -133,7 +143,7 @@ function renderPosters(){
 var lastFocus=null;
 function openDish(n){
   var i=ALL[n],t=T[st.lang];if(!i)return;lastFocus=document.activeElement;
-  $('ovImg').src=img(i);$('ovN').textContent=t.no+' '+i.n;$('ovName').textContent=nm(i);$('ovZh').textContent=i.zh;$('ovPrice').textContent=eur(i.p,st.lang);
+  $('ovImg').src=img(i);$('ovN').textContent=t.no+' '+i.n;$('ovName').textContent=nm(i);$('ovZh').textContent=i.zh;$('ovPrice').textContent=eur(i.p,st.lang);$('ovAl').innerHTML='<div class="alt mono">'+esc(t.alT)+'</div>'+alBadges(i,true);
   $('ov').setAttribute('aria-label',nm(i));$('ov').hidden=false;$('ovx').focus();
 }
 function closeDish(){$('ov').hidden=true;if(lastFocus)lastFocus.focus();}

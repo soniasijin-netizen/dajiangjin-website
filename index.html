@@ -34,7 +34,7 @@
 
 <nav><div class="in wrap">
 <a href="#inicio" aria-label="Da Jiang Jin"><img class="lg-logo" src="img/logo-azul.svg" alt="Da Jiang Jin" width="54" height="52"></a>
-<div class="links mono"><a href="#carta" data-i="nCarta">Carta</a><a href="#menus" data-i="nMenus">Menús</a><a href="#historia" data-i="nNos">Nosotros</a><a href="#visitanos" data-i="nVis">Visítanos</a></div>
+<div class="links mono"><a href="#carta" data-i="nCarta">Carta</a><a href="#bebidas" data-i="nBeb">Bebidas</a><a href="#menus" data-i="nMenus">Menús</a><a href="#historia" data-i="nNos">Nosotros</a><a href="#visitanos" data-i="nVis">Visítanos</a></div>
 <div class="sp"></div>
 <div class="langs mono" role="group" aria-label="Idioma"><button data-lang="es">ES</button><button data-lang="ca">CA</button><button data-lang="en">EN</button></div>
 <a class="btn mono order" href="https://djj.cartadomicilio.es/" target="_blank" rel="noopener"><span class="lg" data-i="orderLg">Pedir a domicilio</span><span class="sm" data-i="orderSm">Pedir</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
@@ -67,7 +67,14 @@
 <section class="carta wrap" id="carta">
 <div class="sh"><h2 class="D"><span data-i="nCarta">Carta</span><span class="zh">菜單</span></h2></div>
 <div class="cats mono"><div class="chips" id="chips"></div></div>
+<p class="alhint mono"><span class="ab"><b>6</b></span> <span data-ih="alHint">Los números en círculo son alérgenos. <a href="#alleg">Ver leyenda</a></span></p>
 <div id="blocks"></div>
+<div class="alleg" id="alleg"></div>
+</section>
+
+<section class="bebidas wrap" id="bebidas">
+<div class="sh"><h2 class="D"><span data-i="drinks">Bebidas</span><span class="zh">飲品</span></h2></div>
+<div class="dgrid" id="dgrid"></div>
 </section>
 
 <section class="menus wrap" id="menus">
@@ -109,11 +116,12 @@
 <div class="dlg">
 <button class="x" id="ovx" data-ia="close" aria-label="Cerrar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
 <div class="photo"><img id="ovImg" src="" alt=""></div>
-<div class="txt"><span class="mono" id="ovN"></span><h3 class="D" id="ovName"></h3><div class="zh" id="ovZh" style="font-size:24px;color:var(--acento);letter-spacing:.2em"></div><div class="pr D" id="ovPrice"></div><a class="btn mono" href="https://djj.cartadomicilio.es/" target="_blank" rel="noopener"><span data-i="orderDish">Pedir este plato</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+<div class="txt"><span class="mono" id="ovN"></span><h3 class="D" id="ovName"></h3><div class="zh" id="ovZh" style="font-size:24px;color:var(--acento);letter-spacing:.2em"></div><div class="pr D" id="ovPrice"></div><div class="ovAl" id="ovAl"></div><a class="btn mono" href="https://djj.cartadomicilio.es/" target="_blank" rel="noopener"><span data-i="orderDish">Pedir este plato</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
 </div>
 </div>
 </div>
 <script src="js/data.js"></script>
+<script src="js/bebidas.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
