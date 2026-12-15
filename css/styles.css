@@ -55,9 +55,9 @@ footer{background:var(--azul);color:var(--porcelana);overflow:hidden}.marq{white
 
 /* alérgenos (solo en la ficha del plato) */
 .ovAl{margin:14px 0 18px}.ovAl .alt{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--acento);margin-bottom:8px}
-.al{display:flex;flex-wrap:wrap;gap:8px 14px}
+.al{display:flex;flex-wrap:wrap;gap:10px 16px}
 .ab{display:inline-flex;align-items:center;gap:6px}
-.ab b{display:inline-block;width:20px;height:20px;border-radius:50%;background:var(--azul);color:#fff;font-family:var(--mono);font-size:10px;font-weight:500;line-height:20px;text-align:center;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.ab b{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--azul);flex:none}.ab b img{width:23px;height:23px;display:block}
 .ab i{font-style:normal;font-size:11px;text-transform:uppercase;letter-spacing:.05em}
 .al.ask{display:inline-block;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--acento);border:1px solid var(--line);padding:5px 8px}
 .ovAl .alnote{margin-top:10px;font-size:11px;line-height:1.45;opacity:.75}

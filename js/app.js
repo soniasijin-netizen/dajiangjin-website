@@ -49,7 +49,7 @@ function nm(o){return o[st.lang]||o.es;}
 function alOf(i){return (i.al&&i.al.length&&!i.alRev)?i.al:null;}
 function alBadges(i,full){var t=T[st.lang],a=alOf(i);
   if(!a)return '<div class="al ask mono">'+esc(t.alAsk)+'</div>';
-  return '<div class="al'+(full?' full':'')+'" aria-label="'+esc(t.alT)+': '+esc(a.map(function(x){return t.alN[x-1];}).join(', '))+'">'+a.map(function(x){return '<span class="ab" title="'+esc(t.alN[x-1])+'"><b>'+x+'</b>'+(full?'<i class="mono">'+esc(t.alN[x-1])+'</i>':'')+'</span>';}).join('')+'</div>';}
+  return '<div class="al'+(full?' full':'')+'" aria-label="'+esc(t.alT)+': '+esc(a.map(function(x){return t.alN[x-1];}).join(', '))+'">'+a.map(function(x){return '<span class="ab" title="'+esc(t.alN[x-1])+'"><b><img src="img/alergenos/'+x+'.svg" alt="" width="18" height="18"></b>'+(full?'<i class="mono">'+esc(t.alN[x-1])+'</i>':'')+'</span>';}).join('')+'</div>';}
 function eurD(p){return st.lang==='en'?'€'+p.toFixed(2):p.toFixed(2).replace('.',',')+' €';}
 var drinkCat=0;
 function renderDrinks(){var G=window.DJJ_DRINKS||[],u={es:'bebidas',ca:'begudes',en:'drinks'}[st.lang];
