@@ -65,3 +65,8 @@ footer{background:var(--azul);color:var(--porcelana);overflow:hidden}.marq{white
 #carta{padding-bottom:clamp(50px,7vw,100px)}.bebidas{padding-top:0;padding-bottom:clamp(50px,7vw,100px)}.bebidas .sh h2{font-size:clamp(54px,6.2vw,96px)}
 .grid.dk .cell{justify-content:space-between;gap:14px;min-height:118px;padding:20px 14px 18px!important;cursor:default}
 .grid.dk .cell h4{min-height:0}
+/* ficha del plato: nunca más alta que la pantalla */
+.dlg{max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+@media (max-width:860px){.ov{padding:10px}.dlg{max-height:calc(100dvh - 20px)}.dlg .photo{aspect-ratio:16/8}.dlg .photo img{width:40%}.dlg .txt{padding:22px 22px 24px;gap:10px}.dlg h3{font-size:34px}.dlg .pr{font-size:40px}}
+@media (min-width:861px){.dlg .photo{max-height:calc(100dvh - 32px)}}
+@media (max-width:860px){.dlg .photo{aspect-ratio:16/6}.dlg .photo img{width:32%}.dlg h3{font-size:30px}.dlg .pr{font-size:36px}.ovAl{margin:8px 0 12px}.al{gap:8px 12px}.ab b{width:28px;height:28px}.ab b img{width:19px;height:19px}.ab i{font-size:10px}.ovAl .alnote{font-size:10px}}
