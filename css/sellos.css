@@ -38,6 +38,7 @@ input[type=text],input[type=tel],input[type=email],input[type=password],input[ty
 .card .hd img{width:52px;flex:none}
 .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:20px}
 .st{aspect-ratio:1;border-radius:50%;border:1.5px dashed rgba(255,255,255,.45);display:grid;place-items:center;font-size:11px;color:rgba(255,255,255,.55)}
+.st.fifty{border:0;background:#C8312B;color:#fff;font-family:var(--d);font-weight:900;font-stretch:62%;font-size:clamp(17px,5.4vw,26px);letter-spacing:-.01em;line-height:1;white-space:nowrap}
 .st.on{border:2.5px solid #C8312B;background:#F6F3EC;transform:rotate(var(--r,-8deg))}
 .st.on span{display:block;width:66%;height:66%;background:#C8312B;-webkit-mask:url(/img/logo-azul.svg) center/contain no-repeat;mask:url(/img/logo-azul.svg) center/contain no-repeat}
 .st.on.new{animation:stamp .45s cubic-bezier(.2,1.4,.4,1)}
