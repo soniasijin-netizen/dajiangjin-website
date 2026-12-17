@@ -49,7 +49,7 @@ new MutationObserver(function(){if(cur)paint();else{var t=T[L()];$('fxBtnA').tex
 /* móvil: al entrar, a la altura del sello «外賣»; al bajar, fija abajo a la izquierda */
 (function(){var b=$('fxOpen'),st=document.querySelector('.sticker'),mq=window.matchMedia('(max-width:860px)'),raf=0;
   function place(){raf=0;if(!st||!mq.matches||window.scrollY>30){b.style.setProperty('--fcy','0px');return;}
-    var r=st.getBoundingClientRect(),dock=window.innerHeight-16-b.offsetHeight;b.style.setProperty('--fcy',Math.min(0,r.top-dock)+'px');}
+    var r=st.getBoundingClientRect(),dock=window.innerHeight-(parseFloat(getComputedStyle(b).bottom)||0)-b.offsetHeight;b.style.setProperty('--fcy',Math.min(0,r.top-dock)+'px');}
   function q(){if(!raf)raf=requestAnimationFrame(place);}
   window.addEventListener('scroll',q,{passive:true});window.addEventListener('resize',q);window.addEventListener('load',q);place();
 })();

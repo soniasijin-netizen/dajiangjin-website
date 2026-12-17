@@ -79,7 +79,7 @@ footer{background:var(--azul);color:var(--porcelana);overflow:hidden}.marq{white
 .fcook:hover .tag,.fcook:focus-visible .tag{transform:translateX(-50%) rotate(-6deg) scale(1.08)}
 .fcook:focus-visible{outline:3px solid var(--cielo);outline-offset:4px}
 @keyframes fcBob{50%{transform:translateY(-6px) rotate(-5deg)}}
-@media (max-width:860px){.fcook{left:10px;bottom:18px;width:84px;transform:translateY(var(--fcy,0px));transition:transform .55s cubic-bezier(.2,.8,.2,1)}.fcook .tag{padding:5px 9px 4px;bottom:-10px}.fcook .tag b{font-size:15px}.fcook .tag small{font-size:8px;margin-top:3px}}
+@media (max-width:860px){.fcook{left:10px;bottom:48px;width:84px;transform:translateY(var(--fcy,0px));transition:transform .55s cubic-bezier(.2,.8,.2,1)}.fcook .tag{padding:5px 9px 4px;bottom:-10px}.fcook .tag b{font-size:15px}.fcook .tag small{font-size:8px;margin-top:3px}}
 @media (min-width:861px){.cui{grid-template-areas:". now arr" ". now cta";row-gap:6px;padding-top:0}.cui .now{grid-area:now}.cui .arrows{grid-area:arr}.cui .hcta{grid-area:cta;justify-content:flex-end}.cui .arrows button{height:40px}.cui{padding-bottom:30px}}
 .fx{position:fixed;inset:0;z-index:200;background:var(--azul);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:safe center;overflow-y:auto;padding:84px 16px 32px;font-family:var(--mono)}
 .fx[hidden],.fx-after[hidden]{display:none}
