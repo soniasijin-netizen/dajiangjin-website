@@ -31,13 +31,16 @@ function paint(){var t=T[L()];
 function show(){cur=load()||fresh();stage.className='fx-stage'+(cur.o?' open':'');after.hidden=!cur.o;
   stage.querySelectorAll('.crumb').forEach(function(c){c.remove();});paint();
   fx.hidden=false;document.documentElement.style.overflow='hidden';stage.focus({preventScroll:true});}
-function hide(){fx.hidden=true;document.documentElement.style.overflow='';$('fxOpen').focus({preventScroll:true});}
+function hide(){fx.hidden=true;if(location.hash==='#galleta')try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}document.documentElement.style.overflow='';$('fxOpen').focus({preventScroll:true});}
 function crack(){if(cur.o)return;cur.o=true;save();var t=T[L()];stage.classList.add('wig');$('fxHint').textContent=t.crack;
   setTimeout(function(){stage.classList.remove('wig');stage.classList.add('open');$('fxHint').textContent=t.yours;stage.setAttribute('aria-label',t.yours);
     for(var k=0;k<14;k++){var c=document.createElement('i');c.className='crumb';var a=Math.random()*Math.PI*2,d=60+Math.random()*120;
       c.style.cssText='--s:'+(5+Math.random()*9)+'px;--x:'+Math.cos(a)*d+'px;--y:'+(Math.sin(a)*d+60)+'px;--r:'+(Math.random()*360)+'deg';stage.appendChild(c);}
     after.hidden=false;try{navigator.vibrate&&navigator.vibrate(30);}catch(e){}},500);}
 $('fxOpen').addEventListener('click',show);
+/* enlace directo (QR de la tarjeta de mesa): dajiangjin.com/#galleta */
+if(location.hash==='#galleta')show();
+window.addEventListener('hashchange',function(){if(location.hash==='#galleta'&&fx.hidden)show();});
 $('fxClose').addEventListener('click',hide);
 stage.addEventListener('click',crack);
 stage.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();crack();}});
