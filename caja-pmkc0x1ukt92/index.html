@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Caja · Sellos · Da Jiang Jin</title>
+<meta name="theme-color" content="#163E8C">
+<link rel="icon" href="/img/favicon-48.png" sizes="48x48">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="DJJ Caja">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=DM+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/sellos.css">
+</head>
+<body>
+<header class="bar"><img src="/img/logo-azul.svg" alt="Da Jiang Jin"><span class="mono" style="font-size:11px;color:var(--acento)">Caja · sellos <span class="zs">收银 · 集章</span></span></header>
+
+<main class="wrap wide">
+<section id="vLogin" hidden>
+<h1 class="D">Acceso caja<span class="zs">收银登录</span></h1>
+<form id="lForm">
+<label for="lMail">Correo<span class="zs">邮箱</span></label><input type="email" id="lMail" autocomplete="username" required>
+<label for="lPass">Contraseña<span class="zs">密码</span></label><input type="password" id="lPass" autocomplete="current-password" required>
+<button class="btn" type="submit" id="lGo">Entrar<span class="zs">进入</span></button>
+<p class="msg" id="lMsg" role="alert" hidden></p>
+</form>
+<p class="note">La sesión se queda abierta en este aparato.<span class="zs">本设备会保持登录状态。</span></p>
+</section>
+
+<section id="vMain" hidden>
+<div class="who"><span id="who"></span><button id="out">Cerrar sesión · 退出</button></div>
+<h1 class="D">Buscar cliente<span class="zs">查找顾客</span></h1>
+<p class="note warn" id="pre" hidden>Los sellos empiezan a contar el 1 de enero de 2027. Hasta entonces los clientes ya se pueden apuntar.<span class="zs">集章活动从2027年1月1日开始。在此之前顾客可以先注册。</span></p>
+<label for="q">Móvil o código<span class="zs">手机号或编号</span></label>
+<form class="srch" id="sForm"><input type="search" id="q" inputmode="tel" autocomplete="off" placeholder="612 345 678 · DJJ-123456"><button class="btn" type="submit">Buscar<span class="zs">查找</span></button><button class="btn o" type="button" id="scan">Escanear<span class="zs">扫码</span></button></form>
+<p class="note" id="sMsg" role="status"></p>
+<div class="hits" id="hits"></div>
+<div class="res" id="res" hidden>
+<div class="nm"><b class="D" id="rName"></b><span id="rTel"></span></div>
+<div class="mini" id="rMini"></div>
+<p class="note" id="rNote"></p>
+<button class="btn" id="rStamp">+1 sello · menú del día<span class="zs">盖一个章 · 每日套餐</span></button>
+<button class="btn g" id="rRedeem" hidden>Aplicar 50 % en este menú y reiniciar tarjeta<span class="zs">本次套餐打五折，并重新开始集章</span></button>
+<button class="back" id="rDel" style="margin-top:14px;text-decoration:underline;text-transform:none">Borrar esta tarjeta (si el cliente lo pide) · 删除此会员卡（顾客要求时）</button>
+</div>
+<ul class="log" id="log"></ul>
+</section>
+</main>
+
+<div class="cam" id="cam" hidden><video id="vid" playsinline muted></video><p>Apunta al código QR del cliente<span class="zs" style="display:block">请对准顾客的二维码</span></p><button class="btn" id="camX">Cancelar · 取消</button></div>
+
+<script src="/js/sellos-api.js"></script>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id);},API=window.DJJ_SELLOS,cur=null,busy=false;
+var bi=function(es,zh){return esc(es)+'<span class="zs">'+esc(zh)+'</span>';};
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+var E={not_staff:['Este usuario no tiene permiso de caja.','该账号没有收银权限。'],already_today:['Ya tiene el sello de hoy (máximo 1 por persona y día).','今天已经盖过章（每人每天最多1个）。'],card_full:['La tarjeta ya está completa: aplica el 50 %.','已集满：请使用五折优惠。'],not_full:['Aún no tiene 10 sellos.','还没有集满10个章。'],not_found:['No se ha encontrado la tarjeta.','没有找到会员卡。'],not_started:['Los sellos empiezan a contar el 1 de enero de 2027.','集章活动从2027年1月1日开始。'],
+  invalid_credentials:['Correo o contraseña incorrectos.','邮箱或密码错误。'],'Invalid login credentials':['Correo o contraseña incorrectos.','邮箱或密码错误。'],net:['No se ha podido conectar. Inténtalo de nuevo.','连接失败，请重试。']};
+function emsg(e){var m=(e&&e.message)||'';if(/rate|too many/i.test(m))return bi('Demasiados intentos. Espera unos minutos.','尝试次数过多，请稍后再试。');var p=E[m]||E.net;return bi(p[0],p[1]);}
+function view(){var s=API.session();$('vLogin').hidden=!!s;$('vMain').hidden=!s;if(s){$('who').textContent=s.e;loadLog();setTimeout(function(){$('q').focus();},50);}else setTimeout(function(){$('lMail').focus();},50);}
+function noSession(e){if(e&&e.message==='no_session'){view();return true;}return false;}
+$('lForm').addEventListener('submit',function(e){e.preventDefault();$('lGo').disabled=true;$('lMsg').hidden=true;
+  API.login($('lMail').value.trim(),$('lPass').value).then(function(){$('lPass').value='';view();},function(err){$('lMsg').innerHTML=emsg(err);$('lMsg').hidden=false;}).then(function(){$('lGo').disabled=false;});});
+$('out').addEventListener('click',function(){API.logout();cur=null;$('res').hidden=true;$('hits').innerHTML='';$('q').value='';$('sMsg').textContent='';view();});
+var dt=function(s){if(!s)return '';var p=s.slice(0,10).split('-');return p[2]+'/'+p[1];};
+function pick(c){cur=c;$('hits').innerHTML='';$('res').hidden=false;$('rName').textContent=c.name;$('rTel').textContent=c.phone+' · '+c.code;
+  var m='';for(var i=0;i<10;i++)m+='<i class="'+(i<c.stamps?'on':'')+'"></i>';$('rMini').innerHTML=m;
+  $('rStamp').hidden=c.stamps>=10;$('rRedeem').hidden=c.stamps<10;$('rStamp').disabled=!!c.stamped_today;
+  $('rNote').className='note'+(c.stamps>=10||c.stamped_today?' warn':'');
+  $('rNote').innerHTML=c.stamps>=10?bi('Tarjeta completa: este menú del día va al 50 %. No se suma a otras promociones.','已集满10个章：本次每日套餐打五折，不可与其他优惠同时使用。')
+    :c.stamped_today?bi('Ya tiene el sello de hoy (máximo 1 por persona y día).','今天已经盖过章（每人每天最多1个）。')
+    :bi(c.stamps+' de 10 sellos. Pon el sello solo si ha comido menú del día en el restaurante.','已集 '+c.stamps+'/10 个章。仅限在店内吃每日套餐时盖章。');}
+function search(q){q=(q||'').trim();var m=q.toUpperCase().match(/DJJ-\d{6}/);if(m)q=m[0];
+  if(!q){return;}$('sMsg').innerHTML='';$('res').hidden=true;cur=null;
+  if(!m&&q.replace(/\D/g,'').length<4){$('sMsg').innerHTML=bi('Escribe al menos 4 cifras del móvil o el código.','请至少输入手机号的4位数字或编号。');return;}
+  API.staff('staff_find',{p_q:q}).then(function(r){
+    if(!r||!r.length){$('sMsg').innerHTML=bi('No se ha encontrado ninguna tarjeta con ese móvil o código.','没有找到该手机号或编号的会员卡。');$('hits').innerHTML='';return;}
+    if(r.length===1){pick(r[0]);return;}
+    $('sMsg').innerHTML=bi('Hay varias tarjetas: elige una.','找到多张会员卡，请选择一张。');
+    $('hits').innerHTML='';r.forEach(function(c){var b=document.createElement('button');b.innerHTML='<span>'+esc(c.name)+'</span><span>'+esc(c.phone)+' · '+c.stamps+'/10</span>';b.onclick=function(){$('sMsg').innerHTML='';pick(c);};$('hits').appendChild(b);});
+  },function(e){if(!noSession(e))$('sMsg').innerHTML=emsg(e);});}
+$('sForm').addEventListener('submit',function(e){e.preventDefault();search($('q').value);});
+function act(fn,okEs,okZh){if(!cur||busy)return;busy=true;$('rStamp').disabled=true;$('rRedeem').disabled=true;
+  API.staff(fn,{p_id:cur.id}).then(function(c){pick(c);$('sMsg').className='note';$('sMsg').innerHTML=bi(okEs(c),okZh(c));loadLog();},
+    function(e){if(!noSession(e)){$('rNote').className='note warn';$('rNote').innerHTML=emsg(e);}})
+  .then(function(){busy=false;$('rRedeem').disabled=false;if(cur)$('rStamp').disabled=!!cur.stamped_today;});}
+$('rStamp').addEventListener('click',function(){act('staff_stamp',function(c){return 'Sello puesto: '+c.name+' lleva '+c.stamps+' de 10.';},function(c){return '已盖章：'+c.name+' 现在 '+c.stamps+'/10。';});});
+$('rRedeem').addEventListener('click',function(){if(!confirm('¿Aplicar el 50 % a este menú del día y reiniciar la tarjeta?\n确认本次套餐打五折并重新开始集章？'))return;
+  act('staff_redeem',function(c){return '50 % aplicado. La tarjeta de '+c.name+' vuelve a empezar.';},function(c){return '已打五折，'+c.name+' 的卡重新开始集章。';});});
+$('rDel').addEventListener('click',function(){if(!cur||!confirm('¿Borrar la tarjeta de '+cur.name+' y sus datos? No se puede deshacer.\n确认删除 '+cur.name+' 的会员卡和资料？此操作无法撤销。'))return;
+  API.staff('staff_delete',{p_id:cur.id}).then(function(){$('res').hidden=true;$('sMsg').innerHTML=bi('Tarjeta borrada.','会员卡已删除。');cur=null;loadLog();},function(e){if(!noSession(e))$('rNote').innerHTML=emsg(e);});});
+var A={stamp:['Sello','盖章'],redeem:['50 % aplicado','已打五折'],expired_stamps:['Sellos caducados','章已过期'],expired_reward:['Premio caducado','优惠已过期']};
+function loadLog(){API.staff('staff_log',{}).then(function(r){var h='<h3>Últimos movimientos · 最近记录</h3>';
+  (r||[]).forEach(function(x){var a=A[x.action]||[x.action,''],d=new Date(x.at);
+    h+='<li><span>'+esc(x.name)+' · '+esc(a[0])+(x.action==='stamp'?' '+x.stamps+'/10':'')+'<span class="zs">'+esc(a[1])+'</span></span><span>'+d.toLocaleDateString('es-ES',{day:'2-digit',month:'2-digit'})+' '+d.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})+'</span></li>';});
+  $('log').innerHTML=r&&r.length?h:'';},function(e){noSession(e);});}
+/* escáner QR */
+var stream=null,raf=0,det=null,cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
+function stop(){cancelAnimationFrame(raf);if(stream)stream.getTracks().forEach(function(t){t.stop();});stream=null;$('cam').hidden=true;}
+function found(txt){var m=String(txt).toUpperCase().match(/DJJ-\d{6}/);if(!m)return false;stop();$('q').value=m[0];search(m[0]);return true;}
+function tick(){var v=$('vid');if(!stream)return;
+  if(v.readyState>=2){
+    if(det){det.detect(v).then(function(r){if(!(r.length&&found(r[0].rawValue)))raf=requestAnimationFrame(tick);},function(){raf=requestAnimationFrame(tick);});return;}
+    if(window.jsQR){var w=v.videoWidth,h=v.videoHeight,s=Math.min(1,640/Math.max(w,h));cv.width=w*s|0;cv.height=h*s|0;cx.drawImage(v,0,0,cv.width,cv.height);
+      var c=jsQR(cx.getImageData(0,0,cv.width,cv.height).data,cv.width,cv.height,{inversionAttempts:'dontInvert'});if(c&&found(c.data))return;}}
+  raf=requestAnimationFrame(tick);}
+function loadJsQR(){return new Promise(function(ok){if(window.jsQR)return ok();var s=document.createElement('script');s.src='/js/vendor/jsQR.js';s.onload=ok;s.onerror=ok;document.head.appendChild(s);});}
+$('scan').addEventListener('click',function(){
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){$('sMsg').innerHTML=bi('Este aparato no permite usar la cámara. Busca por móvil o código.','此设备无法使用摄像头，请输入手机号或编号。');return;}
+  var useDet=('BarcodeDetector' in window);
+  (useDet?BarcodeDetector.getSupportedFormats().then(function(f){if(f.indexOf('qr_code')>-1)det=new BarcodeDetector({formats:['qr_code']});}).catch(function(){}):Promise.resolve())
+  .then(function(){return det?null:loadJsQR();})
+  .then(function(){return navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false});})
+  .then(function(s){stream=s;var v=$('vid');v.srcObject=s;$('cam').hidden=false;return v.play();}).then(function(){raf=requestAnimationFrame(tick);})
+  .catch(function(){stop();$('sMsg').innerHTML=bi('No se ha podido abrir la cámara. Revisa el permiso o busca por móvil.','无法打开摄像头，请检查权限或输入手机号。');});});
+$('camX').addEventListener('click',stop);
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('cam').hidden)stop();});
+(function(){var d=new Date();if(d<new Date(2027,0,1))$('pre').hidden=false;})();
+view();
+})();
+</script>
+</body>
+</html>

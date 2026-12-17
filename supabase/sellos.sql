@@ -2,7 +2,9 @@
 -- Ejecutar una vez en Supabase → SQL Editor.
 -- Reglas: 1 sello por persona y día; 10 sellos = 50 % en el siguiente menú del día;
 -- los sellos caducan tras 182 días sin sumar ninguno; el premio caduca a los 91 días.
+-- Los sellos empiezan a contar el 1 de enero de 2027 (el registro ya está abierto).
 -- Nadie accede a las tablas directamente: todo pasa por las funciones de abajo.
+-- Se puede volver a ejecutar entero sin perder datos.
 
 create extension if not exists pgcrypto with schema extensions;
 
@@ -32,12 +34,19 @@ create table if not exists public.staff (
   user_id uuid primary key references auth.users(id) on delete cascade
 );
 
+alter table public.cards add column if not exists email text check (email is null or email ~* '^[^@\s]+@[^@\s]+\.[^@\s]+$');
+alter table public.cards add column if not exists marketing boolean not null default false;
+alter table public.cards add column if not exists marketing_at timestamptz;
+
 alter table public.cards     enable row level security;
 alter table public.stamp_log enable row level security;
 alter table public.staff     enable row level security;
 revoke all on public.cards, public.stamp_log, public.staff from anon, authenticated;
 
 -- utilidades internas -------------------------------------------------------
+
+create or replace function public._start() returns date
+language sql immutable as $$ select date '2027-01-01' $$;
 
 create or replace function public._today() returns date
 language sql stable set search_path = public as
@@ -74,7 +83,8 @@ language sql stable set search_path = public as $$
     'name', c.name, 'code', c.code, 'stamps', c.stamps,
     'last_stamp_day', c.last_stamp_day, 'completed_on', c.completed_on,
     'reward_until', case when c.stamps = 10 then c.completed_on + 91 end,
-    'stamped_today', coalesce(c.last_stamp_day = public._today(), false)
+    'stamped_today', coalesce(c.last_stamp_day = public._today(), false),
+    'starts_on', public._start()
   )::jsonb
   || case when staff_view then jsonb_build_object('id', c.id,
        'phone', left(c.phone, 3) || ' ··· ' || right(c.phone, 3)) else '{}'::jsonb end)::json
@@ -82,20 +92,25 @@ $$;
 
 -- clientes (público) ----------------------------------------------------------
 
-create or replace function public.create_card(p_name text, p_phone text, p_consent boolean)
+drop function if exists public.create_card(text, text, boolean);
+
+create or replace function public.create_card(p_name text, p_phone text, p_email text, p_consent boolean, p_marketing boolean)
 returns json language plpgsql security definer set search_path = public, extensions as $$
-declare ph text := public._phone(p_phone); nm text := btrim(p_name); cd text; tk text; c public.cards;
+declare ph text := public._phone(p_phone); nm text := btrim(p_name); em text := lower(btrim(coalesce(p_email, '')));
+        mk boolean := coalesce(p_marketing, false); cd text; tk text; c public.cards;
 begin
   if not coalesce(p_consent, false) then raise exception 'consent_required'; end if;
   if nm is null or char_length(nm) not between 1 and 40 then raise exception 'bad_name'; end if;
   if ph !~ '^[6789][0-9]{8}$' then raise exception 'bad_phone'; end if;
+  if char_length(em) > 120 or em !~* '^[^@\s]+@[^@\s]+\.[^@\s]+$' then raise exception 'bad_email'; end if;
   if exists (select 1 from public.cards where phone = ph) then raise exception 'phone_exists'; end if;
   loop
     cd := 'DJJ-' || lpad((floor(random() * 1000000))::int::text, 6, '0');
     exit when not exists (select 1 from public.cards where code = cd);
   end loop;
   tk := encode(gen_random_bytes(24), 'hex');
-  insert into public.cards(code, token, name, phone) values (cd, tk, nm, ph) returning * into c;
+  insert into public.cards(code, token, name, phone, email, marketing, marketing_at)
+  values (cd, tk, nm, ph, em, mk, case when mk then now() end) returning * into c;
   insert into public.stamp_log(card_id, action, stamps) values (c.id, 'created', 0);
   return (public._card_json(c, false)::jsonb || jsonb_build_object('token', tk))::json;
 end $$;
@@ -135,6 +150,7 @@ begin
   perform public._expire(p_id);
   select * into c from public.cards where id = p_id for update;
   if not found then raise exception 'not_found'; end if;
+  if public._today() < public._start() then raise exception 'not_started'; end if;
   if c.last_stamp_day = public._today() then raise exception 'already_today'; end if;
   if c.stamps >= 10 then raise exception 'card_full'; end if;
   update public.cards set stamps = stamps + 1, last_stamp_day = public._today(),
@@ -172,13 +188,26 @@ begin
   return r;
 end $$;
 
+create or replace function public.staff_delete(p_id uuid) returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  if not public._is_staff() then raise exception 'not_staff'; end if;
+  delete from public.cards where id = p_id;
+  if not found then raise exception 'not_found'; end if;
+end $$;
+
 -- permisos ------------------------------------------------------------------
 
-revoke all on function public._today(), public._is_staff(), public._expire(uuid), public._phone(text),
+revoke all on function public._start(), public._today(), public._is_staff(), public._expire(uuid), public._phone(text),
   public._card_json(public.cards, boolean) from public, anon, authenticated;
-revoke all on function public.create_card(text, text, boolean), public.get_card(text),
-  public.staff_find(text), public.staff_stamp(uuid), public.staff_redeem(uuid), public.staff_log()
-  from public, anon, authenticated;
-grant execute on function public.create_card(text, text, boolean), public.get_card(text) to anon, authenticated;
+revoke all on function public.create_card(text, text, text, boolean, boolean), public.get_card(text),
+  public.staff_find(text), public.staff_stamp(uuid), public.staff_redeem(uuid), public.staff_log(),
+  public.staff_delete(uuid) from public, anon, authenticated;
+grant execute on function public.create_card(text, text, text, boolean, boolean), public.get_card(text) to anon, authenticated;
 grant execute on function public.staff_find(text), public.staff_stamp(uuid), public.staff_redeem(uuid),
-  public.staff_log() to authenticated;
+  public.staff_log(), public.staff_delete(uuid) to authenticated;
+
+-- lista para email marketing (solo quien lo aceptó): Supabase → Table Editor → vista "marketing_emails" → Export CSV
+create or replace view public.marketing_emails with (security_invoker = true) as
+  select name, email, marketing_at from public.cards where marketing and email is not null;
+revoke all on public.marketing_emails from anon, authenticated;
