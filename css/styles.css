@@ -119,3 +119,4 @@ footer{background:var(--azul);color:var(--porcelana);overflow:hidden}.marq{white
 span.fx-btn.g{color:var(--cielo);border-style:dashed;cursor:default}
 .fx-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media (prefers-reduced-motion:reduce){.fcook img,.fx-stage .half,.fx-stage .slip,.crumb,.fx-after{animation:none!important;transition:none!important}}
+@media (min-width:861px){.hero{min-height:calc(100svh - 110px);display:flex;flex-direction:column}.hero .cui{margin-top:auto}.hero .hstage .carousel{height:max(clamp(300px,34vw,620px),min(calc(100svh - 160px - 21vw),48vw))}.hero .plate{width:max(clamp(240px,28vw,540px),min(calc((100svh - 160px - 21vw)*.82),40vw))}}
