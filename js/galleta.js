@@ -26,7 +26,7 @@ function paint(){var t=T[L()];
   $('fxDishImg').src='img/platos/'+cur.p+'.webp';$('fxDishN').textContent='Nº '+cur.p+' · '+dishName(cur.p);
   $('fxShare').firstChild.nodeValue=t.share+' ';$('fxCarta').textContent=t.carta;$('fxTomorrow').textContent=t.tomorrow;
   $('fxClose').setAttribute('aria-label',t.close);fx.setAttribute('aria-label',t.title);
-  $('fxBtnA').textContent=t.btn;$('fxBtnB').textContent=t.btn2;$('fxRing').textContent=(t.btn+' · '+t.btn2+' · ').toUpperCase().repeat(2);$('fxOpen').setAttribute('aria-label',t.title);
+  $('fxBtnA').textContent=t.btn;$('fxBtnB').textContent=t.btn2;$('fxOpen').setAttribute('aria-label',t.title);
   $('fxHint').textContent=cur.o?t.again:t.tap;stage.setAttribute('aria-label',cur.o?t.again:t.open);}
 function show(){cur=load()||fresh();stage.className='fx-stage'+(cur.o?' open':'');after.hidden=!cur.o;
   stage.querySelectorAll('.crumb').forEach(function(c){c.remove();});paint();
@@ -43,8 +43,8 @@ stage.addEventListener('click',crack);
 stage.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();crack();}});
 $('fxCarta').addEventListener('click',hide);
 fx.addEventListener('keydown',function(e){if(e.key==='Escape')hide();});
-new MutationObserver(function(){if(cur)paint();else{var t=T[L()];$('fxBtnA').textContent=t.btn;$('fxBtnB').textContent=t.btn2;$('fxRing').textContent=(t.btn+' · '+t.btn2+' · ').toUpperCase().repeat(2);$('fxOpen').setAttribute('aria-label',t.title);}}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
-(function(){var t=T[L()];$('fxBtnA').textContent=t.btn;$('fxBtnB').textContent=t.btn2;$('fxRing').textContent=(t.btn+' · '+t.btn2+' · ').toUpperCase().repeat(2);})();
+new MutationObserver(function(){if(cur)paint();else{var t=T[L()];$('fxBtnA').textContent=t.btn;$('fxBtnB').textContent=t.btn2;$('fxOpen').setAttribute('aria-label',t.title);}}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+(function(){var t=T[L()];$('fxBtnA').textContent=t.btn;$('fxBtnB').textContent=t.btn2;})();
 
 /* móvil: al entrar, a la altura del sello «外賣»; al bajar, fija abajo a la izquierda */
 (function(){var b=$('fxOpen'),st=document.querySelector('.sticker'),mq=window.matchMedia('(max-width:860px)'),raf=0;
