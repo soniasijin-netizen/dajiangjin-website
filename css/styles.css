@@ -81,12 +81,12 @@ footer{background:var(--azul);color:var(--porcelana);overflow:hidden}.marq{white
 @keyframes fcBob{50%{transform:translateY(-6px) rotate(-5deg)}}
 @media (max-width:860px){.fcook{left:10px;bottom:18px;width:84px}.fcook .tag{padding:5px 9px 4px;bottom:-10px}.fcook .tag b{font-size:15px}.fcook .tag small{font-size:8px;margin-top:3px}}
 @media (min-width:861px){.cui{grid-template-areas:". now arr" ". now cta";row-gap:6px;padding-top:0}.cui .now{grid-area:now}.cui .arrows{grid-area:arr}.cui .hcta{grid-area:cta;justify-content:flex-end}.cui .arrows button{height:40px}.cui{padding-bottom:30px}}
-.fx{position:fixed;inset:0;z-index:200;background:var(--azul);color:#fff;display:flex;flex-direction:column;align-items:center;overflow-y:auto;padding:16px 16px 28px;font-family:var(--mono)}
+.fx{position:fixed;inset:0;z-index:200;background:var(--azul);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:safe center;overflow-y:auto;padding:84px 16px 32px;font-family:var(--mono)}
 .fx[hidden],.fx-after[hidden]{display:none}
-.fx-top{width:100%;max-width:560px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.fx-top{position:absolute;top:18px;right:18px}
 .fx-top .mono{color:var(--cielo);font-size:11px;letter-spacing:.12em}
 .fx-x{width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:var(--azul);display:grid;place-items:center;cursor:pointer;flex:none}
-.fx h2{font-size:clamp(46px,11vw,88px);line-height:.88;text-align:center;margin:14px 0 0;color:#fff;font-stretch:62%;text-transform:uppercase}
+.fx h2{font-size:clamp(46px,11vw,88px);line-height:.88;text-align:center;margin:0;color:#fff;font-stretch:62%;text-transform:uppercase}
 .fx h2 .zh{display:block;font-size:.4em;color:var(--cielo);margin-top:10px;letter-spacing:.25em;font-weight:500}
 .fx-hint{color:var(--cielo);font-size:12px;margin:8px 0 0;text-align:center;min-height:1.5em}
 .fx-stage{position:relative;width:min(80vw,400px);aspect-ratio:800/725;margin:22px auto 12px;cursor:pointer;flex:none;filter:drop-shadow(0 16px 20px rgba(0,0,0,.28));outline:0}
