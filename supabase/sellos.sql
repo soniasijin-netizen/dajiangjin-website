@@ -211,3 +211,6 @@ grant execute on function public.staff_find(text), public.staff_stamp(uuid), pub
 create or replace view public.marketing_emails with (security_invoker = true) as
   select name, email, marketing_at from public.cards where marketing and email is not null;
 revoke all on public.marketing_emails from anon, authenticated;
+
+-- que la API vea los cambios al momento
+notify pgrst, 'reload schema';
