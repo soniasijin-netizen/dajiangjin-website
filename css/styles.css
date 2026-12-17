@@ -72,7 +72,7 @@ footer{background:var(--azul);color:var(--porcelana);overflow:hidden}.marq{white
 @media (max-width:860px){.dlg .photo{aspect-ratio:16/6}.dlg .photo img{width:32%}.dlg h3{font-size:30px}.dlg .pr{font-size:36px}.ovAl{margin:8px 0 12px}.al{gap:8px 12px}.ab b{width:28px;height:28px}.ab b img{width:19px;height:19px}.ab i{font-size:10px}.ovAl .alnote{font-size:10px}}
 /* galleta de la suerte */
 .fcook{position:fixed;left:calc(var(--pad) - 6px);bottom:40px;z-index:55;width:clamp(110px,9vw,140px);padding:0;border:0;background:none;cursor:pointer;color:#fff;font:inherit;-webkit-tap-highlight-color:transparent}
-.fcook img{display:block;width:100%;height:auto;filter:drop-shadow(0 8px 10px rgba(60,35,5,.22));animation:fcBob 2.6s ease-in-out infinite}
+.fcook img{display:block;width:100%;height:auto;animation:fcBob 2.6s ease-in-out infinite}
 .fcook .tag{position:absolute;left:50%;bottom:-14px;transform:translateX(-50%) rotate(-6deg);display:flex;flex-direction:column;align-items:center;background:var(--azul);padding:7px 12px 6px;white-space:nowrap;line-height:1;transition:transform .25s}
 .fcook .tag b{font-family:var(--display);font-weight:900;font-stretch:62%;font-size:clamp(18px,1.6vw,24px);text-transform:uppercase;letter-spacing:0}
 .fcook .tag small{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--cielo);margin-top:4px;text-transform:uppercase}
