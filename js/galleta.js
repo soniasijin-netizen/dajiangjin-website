@@ -50,7 +50,7 @@ new MutationObserver(function(){if(cur)paint();else{var t=T[L()];$('fxBtnA').tex
 function im(src){return new Promise(function(r){var i=new Image();i.onload=function(){r(i);};i.onerror=function(){r(null);};i.src=src;});}
 function wrap(ctx,text,maxW){var w=text.split(' '),lines=[],l='';w.forEach(function(x){var s=l?l+' '+x:x;if(ctx.measureText(s).width>maxW&&l){lines.push(l);l=x;}else l=s;});lines.push(l);return lines;}
 function draw(){var t=T[L()],cv=document.createElement('canvas');cv.width=1080;cv.height=1920;var ctx=cv.getContext('2d');
-  return Promise.all([document.fonts.load('900 extra-condensed 150px Archivo'),document.fonts.load('800 condensed 70px Archivo'),document.fonts.load('500 30px "DM Mono"')]).catch(function(){}).then(function(){return Promise.all([im('img/galleta.webp'),im('img/logo-blanco.svg')]);}).then(function(r){
+  return Promise.all([document.fonts.load('900 extra-condensed 150px Archivo'),document.fonts.load('800 condensed 70px Archivo'),document.fonts.load('500 30px "DM Mono"')]).catch(function(){}).then(function(){return Promise.all([im('img/galleta-2.webp'),im('img/logo-blanco.svg')]);}).then(function(r){
   var ck=r[0],lg=r[1];
   ctx.fillStyle='#163E8C';ctx.fillRect(0,0,1080,1920);
   ctx.textAlign='center';ctx.fillStyle='#BFD3F5';ctx.font='500 30px "DM Mono"';ctx.fillText(t.storyTop,540,150);
