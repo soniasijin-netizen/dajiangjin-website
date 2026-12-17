@@ -30,7 +30,7 @@
 <label for="fMail" data-t="email">Email</label><input type="email" id="fMail" autocomplete="email" inputmode="email" maxlength="120" placeholder="nombre@email.com" required>
 <label class="chk"><input type="checkbox" id="fOk" required><span data-th="consent">Acepto que Da Jiang Jin guarde mis datos para gestionar mi tarjeta de sellos. <a href="/privacidad/">Política de privacidad</a></span></label>
 <label class="chk"><input type="checkbox" id="fMk"><span data-t="mk">Quiero recibir por email novedades y promociones de Da Jiang Jin (opcional). Puedo darme de baja cuando quiera.</span></label>
-<button class="btn" id="fGo" type="submit" disabled data-t="create">Crear mi tarjeta</button>
+<button class="btn" id="fGo" type="submit" data-t="create">Crear mi tarjeta</button>
 <p class="msg" id="fMsg" role="alert" hidden></p>
 </form>
 <p class="tip"><span data-t="noapp">No hace falta instalar ninguna app: tu tarjeta queda guardada en este móvil.</span> <b data-t="start">Los sellos empiezan a contar en enero de 2027: apúntate ya.</b></p>
@@ -93,9 +93,11 @@ function load(){var tk;try{tk=localStorage.getItem(TK);}catch(_){}
   if(!tk){show('vNew');return;}
   API.rpc('get_card',{p_token:tk}).then(function(c){if(!c){try{localStorage.removeItem(TK);}catch(_){}card=null;show('vNew');return;}
     prev=card?card.stamps:-1;if(prev>=c.stamps)prev=-1;card=c;render();prev=-1;},function(){if(card)return;show('vNew');});}
-function chk(){$('fGo').disabled=!($('fName').value.trim()&&$('fTel').value.replace(/\D/g,'').length>=9&&/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('fMail').value.trim())&&$('fOk').checked);}
-['fName','fTel','fMail'].forEach(function(id){$(id).addEventListener('input',chk);});$('fOk').addEventListener('change',chk);
-$('form').addEventListener('submit',function(e){e.preventDefault();if($('fGo').disabled)return;var t=T[lang];$('fGo').disabled=true;$('fMsg').hidden=true;
+function bad(){var d=$('fTel').value.replace(/\D/g,'');if(d.length===11&&d.indexOf('34')===0)d=d.slice(2);
+  if(!$('fName').value.trim())return['e_bad_name','fName'];if(!/^[6789]\d{8}$/.test(d))return['e_bad_phone','fTel'];
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('fMail').value.trim()))return['e_bad_email','fMail'];if(!$('fOk').checked)return['e_consent_required','fOk'];return null;}
+function chk(){$('fGo').disabled=false;}
+$('form').addEventListener('submit',function(e){e.preventDefault();if($('fGo').disabled)return;var t=T[lang],b=bad();if(b){$('fMsg').textContent=t[b[0]];$('fMsg').hidden=false;try{$(b[1]).focus();}catch(_){}return;}$('fGo').disabled=true;$('fMsg').hidden=true;
   API.rpc('create_card',{p_name:$('fName').value.trim(),p_phone:$('fTel').value,p_email:$('fMail').value.trim(),p_consent:$('fOk').checked,p_marketing:$('fMk').checked}).then(function(c){
     try{localStorage.setItem(TK,c.token);}catch(_){}delete c.token;card=c;render();window.scrollTo(0,0);
   },function(err){var k='e_'+err.message;$('fMsg').textContent=t[k]||t.e_net;$('fMsg').hidden=false;chk();});});
