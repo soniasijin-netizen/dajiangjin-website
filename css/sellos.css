@@ -40,6 +40,7 @@ input[type=text],input[type=tel],input[type=email],input[type=password],input[ty
 .st{aspect-ratio:1;border-radius:50%;border:1.5px dashed rgba(255,255,255,.45);display:grid;place-items:center;font-size:11px;color:rgba(255,255,255,.55)}
 .st.on{border:2.5px solid #C8312B;background:#F6F3EC;transform:rotate(var(--r,-8deg))}
 .st.on span{display:block;width:66%;height:66%;background:#C8312B;-webkit-mask:url(/img/logo-azul.svg) center/contain no-repeat;mask:url(/img/logo-azul.svg) center/contain no-repeat}
+.st.prize{border:0;background:#C8312B;color:#fff;font-family:var(--d);font-weight:900;font-stretch:62%;font-size:clamp(15px,4.6vw,21px);line-height:1;letter-spacing:-.01em;white-space:nowrap}
 .st.on.new{animation:stamp .45s cubic-bezier(.2,1.4,.4,1)}
 @keyframes stamp{from{transform:scale(2.2) rotate(-25deg);opacity:0}}
 .prog{margin-top:16px;font-size:11.5px;color:var(--cielo)}
