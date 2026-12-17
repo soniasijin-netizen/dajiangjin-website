@@ -120,3 +120,8 @@ span.fx-btn.g{color:var(--cielo);border-style:dashed;cursor:default}
 .fx-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media (prefers-reduced-motion:reduce){.fcook img,.fx-stage .half,.fx-stage .slip,.crumb,.fx-after{animation:none!important;transition:none!important}}
 @media (min-width:861px){.hero{min-height:calc(100svh - 110px);display:flex;flex-direction:column}.hero .cui{margin-top:auto}.hero .hstage .carousel{height:max(clamp(300px,34vw,620px),min(calc(100svh - 160px - 21vw),48vw))}.hero .plate{width:max(clamp(240px,28vw,540px),min(calc((100svh - 160px - 21vw)*.82),40vw))}}
+@media (min-width:861px){.selbtn{margin-right:-14px}}
+.langs{flex-shrink:0}@media (max-width:400px){nav .in .btn{padding:10px 9px}nav .in{gap:8px}.selbtn{margin-right:0}.langs button{padding-left:8px;padding-right:8px}}
+@media (max-width:1240px){.selbtn .lg{display:none}.selbtn .sm{display:inline}}
+@media (max-width:1040px){.order .lg{display:none}.order .sm{display:inline}}
+@media (min-width:861px) and (max-width:960px){nav .in{gap:18px}.links{gap:18px;margin-left:4px}}
