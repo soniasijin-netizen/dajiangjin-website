@@ -81,7 +81,7 @@ function applyLang(){var t=T[lang];document.documentElement.lang=lang;document.t
 document.querySelector('.langs').addEventListener('click',function(e){var b=e.target.closest('[data-lang]');if(!b)return;lang=b.dataset.lang;try{localStorage.setItem('djj-lang',lang);}catch(_){}applyLang();});
 function show(v){['vLoad','vNew','vCard'].forEach(function(id){$(id).hidden=id!==v;});}
 function render(){var t=T[lang],c=card,h='';$('cName').textContent=c.name;
-  for(var i=0;i<10;i++)h+=i<c.stamps?'<div class="st on'+(prev>=0&&i>=prev?' new':'')+'" style="--r:'+[-8,5,-3,9,-6,4,-10,6,-2,7][i]+'deg"><span></span></div>':(i===9?'<div class="st fifty">50&nbsp;%</div>':'<div class="st">'+(i+1)+'</div>');
+  for(var i=0;i<10;i++)h+=i<c.stamps?'<div class="st on'+(prev>=0&&i>=prev?' new':'')+'" style="--r:'+[-8,5,-3,9,-6,4,-10,6,-2,7][i]+'deg"><span></span></div>':'<div class="st">'+(i+1)+'</div>';
   $('cGrid').innerHTML=h;var left=10-c.stamps;
   var today=new Date(),iso=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');
   $('cProg').innerHTML=c.stamps>=10?t.full:(c.stamps===0&&c.starts_on&&iso<c.starts_on)?esc(t.soon):c.stamps===0?esc(t.p0):t.left(left)+(c.last_stamp_day?' · '+t.last+' '+dt(c.last_stamp_day):'');
