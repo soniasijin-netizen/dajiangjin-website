@@ -133,7 +133,7 @@ function renderCarta(){
 function renderPosters(){
   var wall=$('pwall');wall.querySelectorAll('.poster:not(.dia)').forEach(function(p){p.remove();});
   D.menus.filter(function(m){return m.id!=='dia';}).forEach(function(m){
-    var a=document.createElement('article');a.className='poster';
+    var a=document.createElement('article');a.className='poster';a.dataset.menu=m.id;
     var deco=ALL[DECO[m.id]];
     a.innerHTML='<div class="big D">'+esc(nm(m))+'</div><div class="zh">'+esc(m.zh)+'</div><ul>'+
       m.items.map(function(x){var it=ALL[x[1]];return '<li>'+(st.lang==='en'?x[0]:String(x[0]).replace('.',','))+'× '+esc(it?nm(it):x[1])+'</li>';}).join('')+'</ul>'+

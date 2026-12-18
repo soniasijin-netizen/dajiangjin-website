@@ -85,3 +85,5 @@ label .zs{margin-left:8px;font-size:12px}
 .cam p{color:#fff;font-size:12px;text-transform:none;text-align:center}
 .cam .btn{max-width:420px;background:#fff;color:var(--azul)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#fuRes{border-color:#C8312B}#fuRes .nm b{color:#C8312B;letter-spacing:.02em}
+.fprize{margin:10px 0 4px;display:flex;flex-direction:column;gap:2px}.fprize small{font-size:11px;color:#6a7899}.fprize b{font-size:26px;color:var(--azul)}
