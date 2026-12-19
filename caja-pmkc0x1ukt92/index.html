@@ -43,6 +43,8 @@
 <p class="note" id="rNote"></p>
 <button class="btn" id="rStamp">+1 sello · menú del día<span class="zs">盖一个章 · 每日套餐</span></button>
 <button class="btn g" id="rRedeem" hidden>Aplicar 50 % en este menú y reiniciar tarjeta<span class="zs">本次套餐打五折，并重新开始集章</span></button>
+<p class="note" id="rMail"></p>
+<button class="back" id="rEm" style="margin-top:6px;text-decoration:underline;text-transform:none">Cambiar email (si no se acuerda del suyo) · 更改邮箱（顾客忘记邮箱时）</button><br>
 <button class="back" id="rDel" style="margin-top:14px;text-decoration:underline;text-transform:none">Borrar esta tarjeta (si el cliente lo pide) · 删除此会员卡（顾客要求时）</button>
 </div>
 <div class="res" id="fuRes" hidden>
@@ -72,7 +74,7 @@ $('lForm').addEventListener('submit',function(e){e.preventDefault();$('lGo').dis
   API.login($('lMail').value.trim(),$('lPass').value).then(function(){$('lPass').value='';view();},function(err){$('lMsg').innerHTML=emsg(err);$('lMsg').hidden=false;}).then(function(){$('lGo').disabled=false;});});
 $('out').addEventListener('click',function(){API.logout();cur=null;fcur=null;$('fuRes').hidden=true;$('res').hidden=true;$('hits').innerHTML='';$('q').value='';$('sMsg').textContent='';view();});
 var dt=function(s){if(!s)return '';var p=s.slice(0,10).split('-');return p[2]+'/'+p[1];};
-function pick(c){cur=c;$('hits').innerHTML='';$('res').hidden=false;$('rName').textContent=c.name;$('rTel').textContent=c.phone+' · '+c.code;
+function pick(c){cur=c;$('hits').innerHTML='';$('res').hidden=false;$('rName').textContent=c.name;$('rTel').textContent=c.phone+' · '+c.code;$('rMail').innerHTML=c.email_hint?bi('Email: '+c.email_hint,'邮箱：'+c.email_hint):bi('Sin email guardado.','没有保存邮箱。');
   var m='';for(var i=0;i<10;i++)m+='<i class="'+(i<c.stamps?'on':'')+'"></i>';$('rMini').innerHTML=m;
   $('rStamp').hidden=c.stamps>=10;$('rRedeem').hidden=c.stamps<10;$('rStamp').disabled=!!c.stamped_today;
   $('rNote').className='note'+(c.stamps>=10||c.stamped_today?' warn':'');
@@ -96,6 +98,9 @@ function act(fn,okEs,okZh){if(!cur||busy)return;busy=true;$('rStamp').disabled=t
 $('rStamp').addEventListener('click',function(){act('staff_stamp',function(c){return 'Sello puesto: '+c.name+' lleva '+c.stamps+' de 10.';},function(c){return '已盖章：'+c.name+' 现在 '+c.stamps+'/10。';});});
 $('rRedeem').addEventListener('click',function(){if(!confirm('¿Aplicar el 50 % a este menú del día y reiniciar la tarjeta?\n确认本次套餐打五折并重新开始集章？'))return;
   act('staff_redeem',function(c){return '50 % aplicado. La tarjeta de '+c.name+' vuelve a empezar.';},function(c){return '已打五折，'+c.name+' 的卡重新开始集章。';});});
+$('rEm').addEventListener('click',function(){if(!cur)return;var em=prompt('Nuevo email de '+cur.name+' (para abrir su tarjeta en el móvil):\n请输入 '+cur.name+' 的新邮箱：','');if(em===null)return;
+  API.staff('staff_set_email',{p_id:cur.id,p_email:em.trim()}).then(function(c){pick(c);$('sMsg').innerHTML=bi('Email cambiado. Ya puede abrir su tarjeta con su móvil y '+em.trim().toLowerCase()+'.','邮箱已更改。顾客现在可以用手机号和新邮箱打开会员卡。');loadLog();},
+    function(e){if(!noSession(e)){$('rNote').className='note warn';$('rNote').innerHTML=e&&e.message==='bad_email'?bi('Ese email no es válido.','邮箱格式不正确。'):emsg(e);}});});
 $('rDel').addEventListener('click',function(){if(!cur||!confirm('¿Borrar la tarjeta de '+cur.name+' y sus datos? No se puede deshacer.\n确认删除 '+cur.name+' 的会员卡和资料？此操作无法撤销。'))return;
   API.staff('staff_delete',{p_id:cur.id}).then(function(){$('res').hidden=true;$('sMsg').innerHTML=bi('Tarjeta borrada.','会员卡已删除。');cur=null;loadLog();},function(e){if(!noSession(e))$('rNote').innerHTML=emsg(e);});});
 var fcur=null;
@@ -111,7 +116,7 @@ function fuSearch(code){$('sMsg').innerHTML='';$('res').hidden=true;cur=null;
 $('fUse').addEventListener('click',function(){if(!fcur||busy)return;busy=true;$('fUse').disabled=true;
   API.staff('staff_fu_use',{p_id:fcur.id}).then(function(f){fuShow(f);$('sMsg').innerHTML=bi('Código '+f.code+' marcado como usado. Da el premio: '+f.prize+'.','已标记为使用。请给奖品。');},
     function(e){if(!noSession(e)){$('fNote').className='note warn';$('fNote').innerHTML=emsg(e);}$('fUse').disabled=false;}).then(function(){busy=false;});});
-var A={stamp:['Sello','盖章'],redeem:['50 % aplicado','已打五折'],expired_stamps:['Sellos caducados','章已过期'],expired_reward:['Premio caducado','优惠已过期']};
+var A={stamp:['Sello','盖章'],email_changed:['Email cambiado','邮箱已更改'],redeem:['50 % aplicado','已打五折'],expired_stamps:['Sellos caducados','章已过期'],expired_reward:['Premio caducado','优惠已过期']};
 function loadLog(){API.staff('staff_log',{}).then(function(r){var h='<h3>Últimos movimientos · 最近记录</h3>';
   (r||[]).forEach(function(x){var a=A[x.action]||[x.action,''],d=new Date(x.at);
     h+='<li><span>'+esc(x.name)+' · '+esc(a[0])+(x.action==='stamp'?' '+x.stamps+'/10':'')+'<span class="zs">'+esc(a[1])+'</span></span><span>'+d.toLocaleDateString('es-ES',{day:'2-digit',month:'2-digit'})+' '+d.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})+'</span></li>';});

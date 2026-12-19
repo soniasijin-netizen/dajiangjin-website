@@ -87,7 +87,9 @@ language sql stable set search_path = public as $$
     'starts_on', public._start()
   )::jsonb
   || case when staff_view then jsonb_build_object('id', c.id,
-       'phone', left(c.phone, 3) || ' ··· ' || right(c.phone, 3)) else '{}'::jsonb end)::json
+       'phone', left(c.phone, 3) || ' ··· ' || right(c.phone, 3),
+       'email_hint', case when c.email is null then null
+         else left(split_part(c.email, '@', 1), 2) || '••••@' || split_part(c.email, '@', 2) end) else '{}'::jsonb end)::json
 $$;
 
 -- clientes (público) ----------------------------------------------------------
@@ -215,6 +217,20 @@ begin
   return r;
 end $$;
 
+-- cambiar el email (con el cliente delante, si no se acuerda del suyo)
+create or replace function public.staff_set_email(p_id uuid, p_email text) returns json
+language plpgsql security definer set search_path = public as $$
+declare em text := lower(btrim(coalesce(p_email, ''))); c public.cards;
+begin
+  if not public._is_staff() then raise exception 'not_staff'; end if;
+  if char_length(em) > 120 or em !~* '^[^@\s]+@[^@\s]+\.[^@\s]+$' then raise exception 'bad_email'; end if;
+  update public.cards set email = em where id = p_id returning * into c;
+  if not found then raise exception 'not_found'; end if;
+  delete from public.card_open_fail where phone = c.phone;
+  insert into public.stamp_log(card_id, action, stamps, staff) values (c.id, 'email_changed', c.stamps, auth.uid());
+  return public._card_json(c, true);
+end $$;
+
 create or replace function public.staff_delete(p_id uuid) returns void
 language plpgsql security definer set search_path = public as $$
 begin
@@ -229,11 +245,11 @@ revoke all on function public._start(), public._today(), public._is_staff(), pub
   public._card_json(public.cards, boolean) from public, anon, authenticated;
 revoke all on function public.create_card(text, text, text, boolean, boolean), public.get_card(text),
   public.staff_find(text), public.staff_stamp(uuid), public.staff_redeem(uuid), public.staff_log(),
-  public.staff_delete(uuid) from public, anon, authenticated;
+  public.staff_delete(uuid), public.staff_set_email(uuid, text) from public, anon, authenticated;
 revoke all on function public.open_card(text, text) from public;
 grant execute on function public.create_card(text, text, text, boolean, boolean), public.get_card(text), public.open_card(text, text) to anon, authenticated;
 grant execute on function public.staff_find(text), public.staff_stamp(uuid), public.staff_redeem(uuid),
-  public.staff_log(), public.staff_delete(uuid) to authenticated;
+  public.staff_log(), public.staff_delete(uuid), public.staff_set_email(uuid, text) to authenticated;
 
 -- lista para email marketing (solo quien lo aceptó): Supabase → Table Editor → vista "marketing_emails" → Export CSV
 create or replace view public.marketing_emails with (security_invoker = true) as
