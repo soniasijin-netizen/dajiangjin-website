@@ -126,6 +126,33 @@ begin
   return public._card_json(c, false);
 end $$;
 
+-- abrir la tarjeta en otro aparato: móvil + el email con el que se apuntó
+create table if not exists public.card_open_fail (
+  phone text not null,
+  at    timestamptz not null default now()
+);
+alter table public.card_open_fail enable row level security;
+revoke all on public.card_open_fail from anon, authenticated;
+
+create or replace function public.open_card(p_phone text, p_email text) returns json
+language plpgsql security definer set search_path = public as $$
+declare ph text := public._phone(p_phone); em text := lower(btrim(coalesce(p_email, ''))); c public.cards; n int;
+begin
+  if ph !~ '^[6789][0-9]{8}$' then raise exception 'bad_phone'; end if;
+  if em !~* '^[^@\s]+@[^@\s]+\.[^@\s]+$' then raise exception 'bad_email'; end if;
+  delete from public.card_open_fail where at < now() - interval '1 hour';
+  select count(*) into n from public.card_open_fail where phone = ph;
+  if n >= 6 then raise exception 'too_many'; end if;
+  select * into c from public.cards where phone = ph and email = em;
+  if not found then
+    insert into public.card_open_fail(phone) values (ph);
+    return json_build_object('error', 'no_match');  -- sin raise: así el intento fallido queda guardado
+  end if;
+  perform public._expire(c.id);
+  select * into c from public.cards where id = c.id;
+  return (public._card_json(c, false)::jsonb || jsonb_build_object('token', c.token))::json;
+end $$;
+
 -- caja (solo personal con sesión iniciada) -----------------------------------
 
 create or replace function public.staff_find(p_q text) returns json
@@ -203,7 +230,8 @@ revoke all on function public._start(), public._today(), public._is_staff(), pub
 revoke all on function public.create_card(text, text, text, boolean, boolean), public.get_card(text),
   public.staff_find(text), public.staff_stamp(uuid), public.staff_redeem(uuid), public.staff_log(),
   public.staff_delete(uuid) from public, anon, authenticated;
-grant execute on function public.create_card(text, text, text, boolean, boolean), public.get_card(text) to anon, authenticated;
+revoke all on function public.open_card(text, text) from public;
+grant execute on function public.create_card(text, text, text, boolean, boolean), public.get_card(text), public.open_card(text, text) to anon, authenticated;
 grant execute on function public.staff_find(text), public.staff_stamp(uuid), public.staff_redeem(uuid),
   public.staff_log(), public.staff_delete(uuid) to authenticated;
 

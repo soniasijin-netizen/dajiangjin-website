@@ -87,3 +87,4 @@ label .zs{margin-left:8px;font-size:12px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 #fuRes{border-color:#C8312B}#fuRes .nm b{color:#C8312B;letter-spacing:.02em}
 .fprize{margin:10px 0 4px;display:flex;flex-direction:column;gap:2px}.fprize small{font-size:11px;color:#6a7899}.fprize b{font-size:26px;color:var(--azul)}
+.sw{margin-top:14px}.lnk{background:none;border:0;padding:0;font:inherit;font-size:12px;color:var(--acento);text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left}
