@@ -49,7 +49,7 @@ fx.addEventListener('keydown',function(e){if(e.key==='Escape')hide();});
 new MutationObserver(function(){if(cur)paint();else{var t=T[L()];$('fxBtnA').textContent=t.btn;$('fxBtnB').textContent=t.btn2;$('fxOpen').setAttribute('aria-label',t.title);}}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 (function(){var t=T[L()];$('fxBtnA').textContent=t.btn;$('fxBtnB').textContent=t.btn2;})();
 
-/* móvil: al entrar, a la altura del sello «外賣»; al bajar, fija abajo a la izquierda */
+/* móvil: al entrar, a la altura del sello «外卖»; al bajar, fija abajo a la izquierda */
 (function(){var b=$('fxOpen'),st=document.querySelector('.sticker'),mq=window.matchMedia('(max-width:860px)'),raf=0;
   function place(){raf=0;if(!st||!mq.matches||window.scrollY>30){b.style.setProperty('--fcy','0px');return;}
     var r=st.getBoundingClientRect(),dock=window.innerHeight-(parseFloat(getComputedStyle(b).bottom)||0)-b.offsetHeight;b.style.setProperty('--fcy',Math.min(0,r.top-dock)+'px');}

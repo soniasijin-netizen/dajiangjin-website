@@ -11,7 +11,7 @@ window.DJJ_DRINKS=[
 {zh:'咖啡 · 茶',es:'Cafés e infusiones',ca:'Cafès i infusions',en:'Coffee & tea',items:[
  ['Café','Cafè','Espresso',1.6],['Cortado','Tallat','Cortado',1.8],['Café con leche','Cafè amb llet','White coffee',2],['Café descafeinado','Cafè descafeïnat','Decaf coffee',1.9],
  ['Té chino','Te xinès','Chinese tea',2.8],['Infusión','Infusió','Herbal tea',2.8],['Carajillo','Cigaló','Carajillo',3.5],['Capuchino','Caputxino','Cappuccino',3],['Café irlandés','Cafè irlandès','Irish coffee',6.8]]},
-{zh:'中國酒',es:'Licores chinos',ca:'Licors xinesos',en:'Chinese liqueurs',items:[
+{zh:'中国酒',es:'Licores chinos',ca:'Licors xinesos',en:'Chinese liqueurs',items:[
  ['Licor de flores','Licor de flors','Flower liqueur',2.5],['Licor Kao Liang','','Kao Liang liquor',3.5],['Sake japonés','Sake japonès','Japanese sake',2.5],
  ['Sake · jarra','Sake · gerra','Sake · jug',11],['Sake · 1/2 jarra','Sake · 1/2 gerra','Sake · half jug',6],['Licor de ginseng','','Ginseng liqueur',3]]},
 {zh:'利口酒',es:'Licores',ca:'Licors',en:'Liqueurs',items:[
@@ -19,8 +19,8 @@ window.DJJ_DRINKS=[
  ['Ron Pujol','Rom Pujol','Pujol rum',3.9],['Baileys','','',4.9],['Licor de manzana','Licor de poma','Apple liqueur',3.8],['Licor de melocotón','Licor de préssec','Peach liqueur',3.8]]},
 {zh:'威士忌',es:'Whisky',ca:'Whisky',en:'Whisky',items:[
  ['Macallan 12','','',11],['Chivas Regal','','',7],['Cardhu','','',7],['Jack Daniel’s','','',5.5],['J&B','','',4.8],['Cutty Sark','','',4.8],['Ballantine’s','','',4.8]]},
-{zh:'雞尾酒',es:'Combinados',ca:'Combinats',en:'Mixed drinks',items:[
+{zh:'鸡尾酒',es:'Combinados',ca:'Combinats',en:'Mixed drinks',items:[
  ['Cuba libre','','',7],['Gin-tonic','','Gin & tonic',7],['Vodka naranja','Vodka taronja','Vodka orange',7],['Ron cola','Rom cola','Rum & cola',7]]},
-{zh:'白蘭地',es:'Brandies',ca:'Brandis',en:'Brandy',items:[
+{zh:'白兰地',es:'Brandies',ca:'Brandis',en:'Brandy',items:[
  ['Rémy Martin','','',9],['Carlos I','','',8],['Carlos III','','',4],['Magno o similar','','Magno or similar',4],['Torres 10','','',4.8],['Torres 5','','',4]]}
 ];
