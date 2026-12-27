@@ -146,3 +146,4 @@ span.fx-btn.g{color:var(--cielo);border-style:dashed;cursor:default}
 .fu-form input:not([type=checkbox]){font:inherit;font-size:16px;letter-spacing:0;text-transform:none;padding:11px 12px;border:1px solid var(--line);background:#fff;color:var(--tinta);border-radius:0}
 .fu-chk{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;line-height:1.45;text-transform:none;letter-spacing:0}.fu-chk input{margin-top:3px;width:18px;height:18px;flex:none;accent-color:var(--azul)}.fu-chk a{text-decoration:underline}
 .fu-msg{color:#C8312B;font-size:13px}.fu-msg[hidden]{display:none}.fu-go{justify-content:center}.fu-go:disabled{opacity:.6}
+@media (max-width:1000px){.links .revlink{display:none}}.links .revlink{color:#C8312B}
